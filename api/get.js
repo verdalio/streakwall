@@ -6,4 +6,4 @@ module.exports=async(req,res)=>{
   const b=await body(req);if(!b)return json(res,413,{error:'too big'});const rec=await store.get('u:'+b.id);
   if(!rec||!same(rec.eh,sha(b.edit||'')))return json(res,403,{error:'bad link'});
   const sec=rec.sec?dec(rec.sec):{};
-  json(res,200,{id:rec.id,cfg:rec.cfg,integ:integOf(rec,sec),hasKeys:{strava:!!sec.strava,whoop:!!sec.whoop,oura:!!sec.oura},connected:{strava:!!(sec.strava&&sec.strava.rt),whoop:!!(sec.whoop&&sec.whoop.rt),oura:!!(sec.oura&&sec.oura.rt)}});};
+  json(res,200,{id:rec.id,cfg:rec.cfg,integ:integOf(rec,sec),hasKeys:{strava:!!sec.strava,whoop:!!sec.whoop,oura:!!sec.oura,coros:false},connected:{strava:!!(sec.strava&&sec.strava.rt),whoop:!!(sec.whoop&&sec.whoop.rt),oura:!!(sec.oura&&sec.oura.rt),coros:!!(sec.coros&&sec.coros.rt)}});};
