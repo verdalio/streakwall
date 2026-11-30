@@ -1,0 +1,15 @@
+[
+{"name":"Dudhsagar Ultra Trail","date":"2026-12-06","loc":"Kolem, Goa","dist":["21K","50K","100K"]},
+{"name":"Pune International Marathon","date":"2026-12-06","loc":"Pune, Maharashtra","dist":["Full","Half","10K","5K","3K"]},
+{"name":"Bajaj Pune Marathon","date":"2026-12-13","loc":"Pune, Maharashtra","dist":["5K","10K","Half","Full"]},
+{"name":"SKF Goa River Marathon","date":"2026-12-13","loc":"Vasco da Gama, Goa","dist":["5K","10K","Half","32K","Full"]},
+{"name":"Tata Steel World 25K Kolkata","date":"2026-12-20","loc":"Kolkata, West Bengal","dist":["25K"]},
+{"name":"Freshworks Chennai Marathon","date":"2027-01-03","loc":"Chennai, Tamil Nadu","dist":["10K","Half","32K","Full"]},
+{"name":"EKAL Run Pune Marathon, edition 4","date":"2027-01-03","loc":"Pune (Mahalunge / Balewadi), Maharashtra","dist":["Full","Half","10K","5K","3K"]},
+{"name":"Tata Mumbai Marathon","date":"2027-01-17","loc":"Mumbai, Maharashtra","dist":[]},
+{"name":"BURJ100 / Jumping Gorilla Mountain Trail Run","date":"2027-01-22","loc":"New Katraj Tunnel, Shindewadi, Pune, Maharashtra","dist":["10K","25K","50K","100K"]},
+{"name":"Lokmat Maha Marathon Pune","date":"2027-02-14","loc":"Pune, Maharashtra","dist":["21K","10K","5K","3K"]},
+{"name":"Tata Ultra Marathon","date":"2027-02-21","loc":"Lonavala, Maharashtra","dist":["50K","35K"]},
+{"name":"Mukteshwar Ultra","date":"2027-04-11","loc":"Mukteshwar, Uttarakhand","dist":["50K"]},
+{"name":"TCS World 10K Bengaluru","date":"2027-04-25","loc":"Bengaluru, Karnataka","dist":["10K"]}
+]

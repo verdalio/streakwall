@@ -1,0 +1,10 @@
+// POST {id, edit} -> deletes the record (settings, keys, tokens) and every cached provider number
+const {limit}=require('../lib/rate');const store=require('../lib/store');const {sha,same}=require('../lib/crypto');const {body,json}=require('../lib/util');
+// s: Strava, w2: WHOOP (w: older WHOOP key), o: Oura
+const CACHE=['s:','w2:','w:','o:'];
+module.exports=async(req,res)=>{
+  if(limit(req,res,'delete',10,600000))return;
+  if(req.method!=='POST')return json(res,405,{error:'POST only'});
+  const b=await body(req);if(!b)return json(res,413,{error:'too big'});const rec=await store.get('u:'+b.id);
+  if(!rec||!same(rec.eh,sha(b.edit||'')))return json(res,403,{error:'bad link'});
+  await store.del('u:'+rec.id);for(const k of CACHE)await store.del(k+rec.id).catch(()=>{});json(res,200,{deleted:true});};

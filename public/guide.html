@@ -1,0 +1,165 @@
+<!doctype html><html lang="en"><head><link rel="preload" href="/fonts/Inter.ttf" as="font" type="font/ttf" crossorigin><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Setup guide: Streakwall wallpaper on iPhone and Android</title><meta name="description" content="Step by step setup for iPhone Shortcuts or Android MacroDroid, plus optional Strava, WHOOP and Oura connections. About ten minutes, once."><link rel="canonical" href="https://streakwall.vercel.app/guide.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta property="og:type" content="website"><meta property="og:site_name" content="Streakwall"><meta property="og:locale" content="en_US"><meta property="og:title" content="Setup guide: Streakwall wallpaper on iPhone and Android"><meta property="og:description" content="Step by step setup for iPhone Shortcuts or Android MacroDroid, plus optional Strava, WHOOP and Oura connections. About ten minutes, once."><meta property="og:url" content="https://streakwall.vercel.app/guide.html"><meta property="og:image" content="https://streakwall.vercel.app/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Streakwall: your goal on your lock screen"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Setup guide: Streakwall wallpaper on iPhone and Android"><meta name="twitter:description" content="Step by step setup for iPhone Shortcuts or Android MacroDroid, plus optional Strava, WHOOP and Oura connections. About ten minutes, once."><meta name="twitter:image" content="https://streakwall.vercel.app/og.png"><meta name="twitter:image:alt" content="Streakwall: your goal on your lock screen"><meta name="theme-color" content="#0a0a0a"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Setup guide: Streakwall wallpaper on iPhone and Android", "url": "https://streakwall.vercel.app/guide.html", "description": "Step by step setup for iPhone Shortcuts or Android MacroDroid, plus optional Strava, WHOOP and Oura connections. About ten minutes, once.", "isPartOf": {"@id": "https://streakwall.vercel.app/#site"}, "about": {"@id": "https://streakwall.vercel.app/#app"}}</script>
+<style>@font-face{font-family:'Inter';font-weight:200 800;font-display:swap;src:url(/fonts/Inter.ttf) format('truetype')}
+
+:root{--g:#9dc783;--r:#ff4326;--m:#8f8b84;--l:#262626;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:#0a0a0a;color:#f1efeb;font:15px/1.6 'Inter',sans-serif}
+header{max-width:900px;margin:0 auto;padding:28px 24px 0;display:flex;justify-content:space-between;color:var(--m);font-size:12px;letter-spacing:.2em}header a{color:var(--m)}
+main{max-width:900px;margin:0 auto;padding:24px}
+h1{font:400 clamp(56px,10vw,104px)/.92 'Inter';margin:24px 0 8px;text-transform:uppercase}h1 i{font:300 .5em 'Inter';display:block;color:var(--g);text-transform:none;margin-top:10px}
+.sub{color:var(--m);max-width:520px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0}nav a{border:1px solid var(--l);padding:8px 12px;color:#f1efeb;text-decoration:none;font-size:13px}nav a:hover{border-color:var(--g)}
+h2{font:400 12px 'Inter';letter-spacing:.2em;color:var(--m);margin:56px 0 4px;border-top:1px solid var(--l);padding-top:16px}
+h3{font:800 34px/1 'Inter';text-transform:uppercase;margin:0 0 20px}
+.step{display:grid;grid-template-columns:44px 1fr 250px;gap:20px;padding:22px 0;border-top:1px solid #161616}
+@media(max-width:700px){.step{grid-template-columns:36px 1fr}.step .scr{grid-column:2}}
+.n{font:800 34px/1 'Inter';color:var(--g)}.step b{color:#fff}.step p{margin:0 0 10px}
+.copy{display:flex;gap:8px;align-items:center;border:1px solid var(--l);background:#0f0f0f;padding:8px 8px 8px 12px;margin:10px 0}.copy code{flex:1;word-break:break-all;font-size:12px;color:var(--g)}
+.btn{background:none;color:#f1efeb;border:1px solid var(--l);padding:8px 12px;cursor:pointer;font:inherit;font-size:13px}.btn:hover{border-color:var(--g)}
+.gl{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:28px 0}.gl div{border:1px solid var(--l);padding:14px;background:#0f0f0f}.gl b{font:800 30px 'Inter';color:var(--g);display:block}.gl span{display:block;color:#fff}.gl i{font-style:normal;color:var(--m);font-size:12px}@media(max-width:700px){.gl{grid-template-columns:1fr}}
+.tip{border-left:2px solid var(--g);padding:2px 0 2px 12px;color:var(--m);font-size:13px;margin:12px 0}
+.warn{border-left-color:var(--r)}
+/* mock iPhone screens */
+.scr{background:#000;border:1px solid #2a2a2a;border-radius:26px;padding:14px 12px 16px;font:13px/1.35 -apple-system,'Helvetica Neue',Arial,sans-serif;color:#fff;width:250px;justify-self:end;align-self:start}
+.bar{display:flex;justify-content:space-between;align-items:center;color:#0a84ff;font-size:13px;margin-bottom:10px;min-height:20px}.bar em{font-style:normal;color:#fff;font-weight:600}
+.bigt{font-size:24px;font-weight:700;margin:2px 4px 10px}
+.grp{background:#1c1c1e;border-radius:11px;overflow:hidden;margin:8px 0}.rw{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-bottom:1px solid #2c2c2e;gap:8px}.rw:last-child{border:0}.rw .v{color:#8e8e93}.rw.hl{outline:2px solid var(--g);outline-offset:-2px;border-radius:11px}
+.tog{display:inline-block;width:38px;height:22px;border-radius:11px;background:#3a3a3c;position:relative;flex:none}.tog:after{content:'';position:absolute;left:2px;top:2px;width:18px;height:18px;border-radius:9px;background:#fff}.tog.on{background:#34c759}.tog.on:after{left:18px}
+.act{background:#1c1c1e;border-radius:12px;padding:10px 12px;margin:8px 0}.act .t{display:flex;align-items:center;gap:8px;font-weight:600}.ic{width:22px;height:22px;border-radius:6px;display:inline-block;flex:none}
+.pill{display:inline-block;background:#0a84ff33;color:#4da3ff;border-radius:6px;padding:1px 7px;margin:3px 3px 0 0}.pill.g{background:#9dc78333;color:var(--g)}
+.act .f{margin-top:6px;color:#8e8e93}.hl2{outline:2px solid var(--g);outline-offset:2px;border-radius:8px}
+.tab{display:flex;justify-content:space-around;border-top:1px solid #2c2c2e;margin:14px -12px 0;padding-top:8px;color:#8e8e93;font-size:11px;text-align:center}.tab .on{color:#0a84ff}
+.plus{color:#0a84ff;font-size:22px;line-height:1}
+.web{background:#111;border:1px solid #222;border-radius:8px;padding:10px;font:11px/1.4 'Inter',sans-serif;color:#bbb}.web .wt{margin:0 0 6px;font:600 12px Arial;color:#fff}.web .in{border:1px solid #333;padding:5px 7px;margin:3px 0 7px;color:#8e8e93}.web .in.h{border-color:var(--g);color:var(--g)}
+.play{width:34px;height:34px;border-radius:17px;background:#0a84ff;display:grid;place-items:center;margin:10px auto 0}.play:after{content:'';border-left:11px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
+
+@media(max-width:700px){html,body{overflow-x:hidden}body{font-size:16px}header{padding:20px 16px 0;gap:12px;font-size:12px}header a,header span{padding:8px 0}main{padding:16px}.step{grid-template-columns:32px minmax(0,1fr);gap:8px 14px}.step>*{min-width:0}.step p,.step .tip{overflow-wrap:anywhere}.step .scr{grid-column:1/-1;justify-self:center;width:min(100%,290px)}.scr,.web,.web .in,.rw{min-width:0;overflow-wrap:anywhere}.web{font-size:12px}nav a{padding:12px 14px;font-size:14px}.btn{padding:12px 16px;min-height:44px}.copy code{font-size:13px;min-width:0}.tip{font-size:14px}.gl i{font-size:13px}h3{font-size:30px}h2{margin-top:44px}}
+
+.h2l{font:400 12px 'Inter';letter-spacing:.2em;color:var(--m);margin:56px 0 4px;border-top:1px solid var(--l);padding-top:16px}h2.h2t{font:800 34px/1 'Inter';text-transform:uppercase;margin:0 0 20px;border:0;padding:0;letter-spacing:0;color:#f1efeb}h2.h2t:first-of-type{margin-top:0}@media(max-width:700px){h2.h2t{font-size:30px}.h2l{margin-top:44px}}
+</style></head><body>
+<header><a href="/">&larr; STREAKWALL</a><span>SETUP GUIDE</span></header>
+<main>
+<h1>Setup<i>Three parts. About ten minutes. Once.</i></h1>
+<p class="sub">Make your link, put it on your phone, and your lock screen updates itself every morning. Connecting Strava or WHOOP is optional and can wait.</p>
+<nav aria-label="Sections"><a href="#link">0 &nbsp; Your link</a><a href="#phone">1 &nbsp; iPhone</a><a href="#android">1b &nbsp; Android</a><a href="#t75">75 Hard</a><a href="#strava">2a &nbsp; Strava</a><a href="#whoop">2b &nbsp; WHOOP</a><a href="#watch">2c &nbsp; Garmin &amp; COROS</a><a href="#oura">2d &nbsp; Oura</a><a href="#wx">Weather</a><a href="#help">Fixes</a></nav>
+
+<div class="gl"><div><b>1</b><span>Make your link</span><i>Pick a size, build your wallpaper, save.</i></div><div><b>2</b><span>Set it once</span><i>iPhone: a Shortcut. Android: MacroDroid.</i></div><div><b>3</b><span>Forget it</span><i>It refreshes by itself every day.</i></div></div>
+<p class="h2l" id="link">PART 0</p><h2 class="h2t">Get your link</h2>
+<div id="p0"></div>
+<p class="h2l" id="phone">PART 1</p><h2 class="h2t">iPhone: wallpaper on your lock screen</h2>
+<div class="tip">Your wallpaper link is below. It is private to you, so do not post it. If this box says "your link", go back, tap Save &amp; get my link, and come here from the button that appears.</div>
+<div class="copy"><code id="wl">https://your-site/api/wallpaper?id=YOUR_ID</code><button class="btn" data-copy="wl">Copy</button></div>
+<div class="tip">A one-tap importable Shortcut is not possible here. Apple only gives out those iCloud links for a Shortcut that someone built and shared from their own Apple account. So you build it once with the steps below, which takes about two minutes.</div>
+
+<div id="p1"></div>
+
+<p class="h2l" id="android">PART 1B</p><h2 class="h2t">Android: wallpaper on your lock screen</h2>
+<div class="tip">Android has no built-in Shortcuts app, so you use a free automation app called MacroDroid. You build one small "macro": every morning it downloads your wallpaper link to a file, then sets that file as your lock screen. About five minutes, once. On the setup page choose an <b>Android</b> phone size before you copy your link.</div>
+<div class="copy"><code id="wl2">https://your-site/api/wallpaper?id=YOUR_ID</code><button class="btn" data-copy="wl2">Copy</button></div>
+<div id="pa"></div>
+<h3 style="margin-top:44px;font-size:26px">Option B: Tasker</h3>
+<p class="sub">If you already use Tasker, you can build the same thing there. It is the same idea: a time trigger, a download, then set the wallpaper.</p>
+<div id="pt"></div>
+<div class="tip warn">Tasker's own help page describes its Set Wallpaper action as setting the home screen wallpaper. I could not confirm a lock screen option in it, so MacroDroid is the recommended route for the lock screen. If your Tasker version has no lock screen choice, use MacroDroid.</div>
+<p class="h2l" id="t75">TEMPLATE</p><h2 class="h2t">75 Hard</h2>
+<div class="step" style="grid-template-columns:44px 1fr"><div class="n">1</div><div><p>On the setup page, tap <b>75 Hard</b> under Templates. It fills the 75-day grid and your daily rules as stickers. Edit the rules to match yours.</p><p>The 75 days always start on a <b>Monday</b>. If your start date is not a Monday, the days before the next Monday show on the wallpaper as <b>Prep, starts Mon 7 Dec</b> (a preparation week). The grid, "Day 1 of 75" and the end date begin on that Monday. The setup page shows your Day 1 and Day 75 dates as you type.</p></div></div>
+<p class="h2l" id="strava">PART 2A</p><h2 class="h2t">Connect Strava</h2>
+<p class="sub">Lets your run goal, weekly plan and distance cards use your real kilometres. You make your own free Strava app, so nothing is shared with anyone.</p>
+<div id="p2"></div>
+<p class="tip">Every integration (Strava, WHOOP, Oura, weather, sun times, race calendar) is off until you switch it on in step 03 of the setup page. Switch it off to pause it, or disconnect to remove your keys.</p>
+
+<p class="h2l" id="whoop">PART 2B</p><h2 class="h2t">Connect WHOOP</h2>
+<p class="sub">Shows recovery, sleep and strain on the wallpaper.</p>
+<div id="p3"></div>
+
+<p class="h2l" id="watch">PART 2C</p><h2 class="h2t">Garmin or COROS</h2>
+<div class="step"><div class="n">1</div><div><p>Open the <b>Garmin Connect</b> or <b>COROS</b> app on your phone and find its <b>Strava</b> connection in Settings. Link it, so every activity is copied to Strava.</p><p>Then follow Part 2A. Your distance, runs and weekly mileage come through Strava. Sleep and body battery from Garmin or COROS do not go through Strava, and a direct connection for them is planned.</p></div>
+<div class="scr"><div class="bar"><span>&lsaquo; Settings</span><em>Connections</em><span></span></div><div class="grp"><div class="rw"><span>Strava</span><span class="v" style="color:var(--g)">Connected</span></div><div class="rw"><span>Apple Health</span><span class="v">Off</span></div></div></div></div>
+
+<p class="h2l" id="oura">PART 2D</p><h2 class="h2t">Connect Oura (sleep)</h2>
+<p class="sub">Shows last night's sleep time and sleep score. You need an Oura ring. You make your own free Oura app, same as Strava and WHOOP.</p>
+<div id="p6"></div>
+<div class="tip">Fitbit is not offered. Google turned off the old Fitbit Web API on 2 November 2026 and its replacement needs a Google review for restricted data, which a personal wallpaper app cannot get.</div>
+<p class="h2l" id="wx">CARDS</p><h2 class="h2t">Weather, AQI, sunrise and sunset</h2>
+<div id="p5"></div>
+<p class="h2l" id="help">FIXES</p><h2 class="h2t">If something goes wrong</h2>
+<div class="step" style="grid-template-columns:1fr"><div>
+<p><b>The wallpaper did not change.</b> Open Shortcuts, tap the shortcut, tap play, and see if it shows an error. If Run Immediately is off, iOS asks you to confirm every morning.</p>
+<p><b>Cards sit under the clock or buttons.</b> Pick a bigger iPhone size on the setup page, or tick "Show lock screen guide" to see the safe area.</p>
+<p><b>The wallpaper says RECONNECT, or Strava or WHOOP says disconnected.</b> The provider stopped accepting the saved access. Open your private edit link and tap Save and connect again. WHOOP tokens can lapse if the link is not opened for a long time.</p>
+<p><b>The picture looks cropped or zoomed.</b> The size you picked on the setup page does not match your phone. Pick a size one step bigger and copy the link again. On iPhone, also check that Crop to Subject is off.</p>
+<p><b>It works when I press play but not by itself (iPhone).</b> Open the automation and check Run Immediately is on, and that Notify When Run is off. Low Power Mode can pause it, so open the Shortcut once and tap play.</p>
+<p><b>Which data does it use?</b> Your goal and cards, plus your own Strava and WHOOP numbers if you connected them. Nobody else can see your link or your data, so do not post your link.</p>
+<p><b>Android: the wallpaper does not change.</b> Check the HTTP Request and Set Wallpaper actions use exactly the same folder and file name. Run Test macro once. Then check MacroDroid is set to Unrestricted battery use.</p>
+<p><b>Delete everything.</b> Open your private edit link and tap Delete my data.</p>
+<p class="tip">The Strava, WHOOP and Shortcuts screens change over time. If a label differs, look for the same words. Screens drawn here are illustrations.</p></div></div>
+</main>
+<script>
+const $=i=>document.getElementById(i);
+// the hash carries the wallpaper id only. Older links also carried the edit key: drop it from the address bar.
+const h=location.hash.slice(1),id=(h.split('.')[0]||'').replace(/[^A-Za-z0-9_-]/g,'');if(h.includes('.'))history.replaceState(null,'',location.pathname+location.search+(id?'#'+id:''));
+if(id)$('wl').textContent=location.origin+'/api/wallpaper?id='+id;
+const cp=(t,i)=>`<div class="copy"><code id="${i}">${t}</code><button class="btn" data-copy="${i}">Copy</button></div>`;
+const bar=(l,m,r)=>`<div class="bar"><span>${l}</span><em>${m}</em><span>${r}</span></div>`;
+const rw=(a,b,hl)=>`<div class="rw${hl?' hl':''}"><span>${a}</span><span class="v">${b||''}</span></div>`;
+const S=(n,txt,scr)=>`<div class="step"><div class="n">${n}</div><div>${txt}</div><div class="scr">${scr}</div></div>`;
+const tabs=a=>`<div class="tab"><div class="${a==0?'on':''}">Shortcuts</div><div class="${a==1?'on':''}">Automation</div><div>Gallery</div></div>`;
+const web=(t,rows)=>`<div class="web"><div class="wt">${t}</div>${rows}</div>`;
+$('p1').innerHTML=[
+S(1,'<p>Open the <b>Shortcuts</b> app. Tap the <b>Automation</b> tab at the bottom, then the <b>+</b> at the top right.</p>',bar('','Automation','<span class="plus">+</span>')+'<div style="text-align:center;color:#8e8e93;padding:34px 0">No automations yet</div>'+tabs(1)),
+S(2,'<p>Choose <b>Time of Day</b>.</p>',bar('Cancel','New Automation','')+'<div class="grp">'+rw('Time of Day','',1)+rw('Alarm')+rw('Sleep')+rw('Arrive')+rw('Leave')+'</div>'),
+S(3,'<p>Set the time to <b>6:00 AM</b> and tick <b>Daily</b>. Then tap <b>Run Immediately</b> so it works without asking you. Tap <b>Next</b>.</p><div class="tip">Run Immediately is the important one. Without it iOS asks you to tap a notification every morning.</div>',bar('Back','Time of Day','Next')+'<div class="grp">'+rw('Time','6:00 AM')+rw('Repeat','Daily')+'</div><div class="grp">'+rw('Run Immediately','<span class="tog on"></span>',1)+rw('Notify When Run','<span class="tog"></span>')+'</div>'),
+S(4,'<p>Tap <b>Create New Shortcut</b> (or <b>Start with Empty Automation</b> on newer iOS). You land on an empty list of actions.</p>',bar('Cancel','New Automation','')+'<div class="grp">'+rw('Create New Shortcut','',1)+rw('Use Existing Shortcut')+'</div>'),
+S(5,'<p>Tap <b>Add Action</b>, search <b>Get Contents of URL</b>, and tap it. Tap the blue <b>URL</b> word and paste your wallpaper link.</p>'+cp('(your wallpaper link from the top)','c5')+'<div class="tip">Leave Method as GET. No headers.</div>',bar('Cancel','New Shortcut','Done')+'<div class="act"><div class="t"><span class="ic" style="background:#8e8e93"></span>Get Contents of URL</div><div class="f"><span class="pill hl2">your link</span></div></div>'),
+S(6,'<p>Tap <b>+</b> again, search <b>Set Wallpaper Photo</b>, tap it. It reads <b>Set [Lock Screen] wallpaper to [Contents of URL]</b>.</p><p>Tap the first blue word and pick <b>Lock Screen</b> (or your lock screen name). Check the second field says <b>Contents of URL</b>.</p>',bar('Cancel','New Shortcut','Done')+'<div class="act"><div class="t"><span class="ic" style="background:#8e8e93"></span>Get Contents of URL</div></div><div class="act"><div class="t"><span class="ic" style="background:#30b0c7"></span>Set Wallpaper Photo</div><div class="f">Set <span class="pill hl2">Lock Screen</span> wallpaper to <span class="pill g">Contents of URL</span></div></div>'),
+S(7,'<p>Tap the small <b>arrow</b> on the Set Wallpaper Photo action to open its options. Turn <b>Show Preview</b> off and <b>Crop to Subject</b> off. Make sure <b>Home Screen</b> is not ticked if you only want the lock screen.</p><div class="tip warn">Crop to Subject must be off, or iOS crops the image and the cards move.</div>',bar('Cancel','New Shortcut','Done')+'<div class="act"><div class="t"><span class="ic" style="background:#30b0c7"></span>Set Wallpaper Photo</div><div class="f">Wallpaper Location &nbsp; <span class="pill">Lock Screen</span></div></div><div class="grp">'+rw('Crop to Subject','<span class="tog"></span>',1)+rw('Show Preview','<span class="tog"></span>',1)+'</div>'),
+S(8,'<p>Tap <b>Done</b>. To test now, open the <b>Shortcuts</b> tab, find the new shortcut and tap its <b>play</b> button once. Lock your phone. Your wallpaper is there, and it refreshes itself every morning at 6.</p><div class="tip">Tip: press and hold the lock screen, tap Customize, and use the Black &amp; White style if you want a more minimal look.</div>',bar('','Shortcuts','')+'<div class="grp">'+rw('Streakwall wallpaper','&#9654;',1)+'</div><div class="play"></div>'+tabs(0))
+].join('');
+$('p0').innerHTML=[
+S(1,'<p>On the <a href="/" style="color:var(--g)">setup page</a>, pick your <b>phone size</b>. Pick one step bigger than your phone if you want extra room around the edges.</p>',web('Setup','<div class="in h">Phone &nbsp; iPhone 15 / 16 / Pro</div><div class="in">Look &nbsp; Day grid, green</div>')),
+S(2,'<p>Set your goal name and date, add the cards you want, and check the preview on the right. Tick <b>Show lock screen guide</b> to see where the clock and buttons sit, and keep your cards out of them.</p>',web('Preview','<div class="in">GOAL &nbsp; Half Marathon</div><div class="in h">&#9745; Show lock screen guide</div>')),
+S(3,'<p>Tap <b>Save &amp; get my link</b>. Copy the link and keep your private edit link somewhere safe. It is the only way to change or delete your data later.</p>',web('Your link','<div class="in h">your-site/api/wallpaper?id=...</div><div class="in">Private edit link &nbsp; keep it safe</div>'))
+].join('');
+$('p2').innerHTML=[
+S(1,'<p>On a computer or your phone browser, open <b>strava.com/settings/api</b> and log in.</p>',web('strava.com/settings/api','<div class="in">Settings &rsaquo; My API Application</div>')),
+S(2,'<p>Fill the form. Name and website can be anything. Category: <b>Data Importer</b>. Put this as <b>Authorization Callback Domain</b>:</p>'+cp('(this site, without https://)','c2'),web('My API Application','<div class="in">Application Name &nbsp; Streakwall</div><div class="in">Website &nbsp; https://example.com</div><div class="in h">Authorization Callback Domain &nbsp; your-site</div>')),
+S(3,'<p>Save. Copy the <b>Client ID</b> and <b>Client Secret</b> from the app page.</p>',web('Streakwall','<div class="in h">Client ID &nbsp; 12345</div><div class="in h">Client Secret &nbsp; &bull;&bull;&bull;&bull;&bull;&bull;</div>')),
+S(4,'<p>Back on the <a href="/" style="color:var(--g)">setup page</a>, open step 03 <b>Integrations</b>, switch <b>Strava</b> on, paste both, tap <b>Save and connect Strava</b> and <b>Authorize</b>. Done. You can switch it off or disconnect there any time.</p><div class="tip">Strava allows one athlete on a new app, which is you. That is all you need.</div>',web('Authorize Streakwall','<div class="in">Streakwall wants to view your activity data</div><div class="in h">Authorize</div>'))
+].join('');
+$('p3').innerHTML=[
+S(1,'<p>Open <b>developer-dashboard.whoop.com</b> and sign in with your WHOOP account. Tap <b>Create App</b>.</p>',web('WHOOP Developer','<div class="in">Your apps</div><div class="in h">+ Create App</div>')),
+S(2,'<p>Name it anything. Tick the scopes <b>read:recovery</b>, <b>read:cycles</b> and <b>read:sleep</b>. Add this as the <b>Redirect URL</b>, exactly:</p>'+cp('(this site)/api/callback','c3'),web('Create App','<div class="in">Name &nbsp; Streakwall</div><div class="in h">&#9745; read:recovery &#9745; read:cycles &#9745; read:sleep</div><div class="in h">Redirect URL &nbsp; your-site/api/callback</div>')),
+S(3,'<p>Copy the <b>Client ID</b> and <b>Client Secret</b>.</p>',web('Streakwall','<div class="in h">Client ID &nbsp; xxxxxxxx-xxxx</div><div class="in h">Client Secret &nbsp; &bull;&bull;&bull;&bull;&bull;&bull;</div>')),
+S(4,'<p>Open step 03 <b>Integrations</b> on the <a href="/" style="color:var(--g)">setup page</a>, switch <b>WHOOP</b> on, paste both, tap <b>Save and connect WHOOP</b> and <b>Allow</b>.</p><div class="tip">Data is refreshed at most once an hour, because WHOOP changes its login token on every use.</div>',web('WHOOP','<div class="in">Streakwall wants to read your recovery, sleep and cycles</div><div class="in h">Allow</div>'))
+].join('');
+document.addEventListener('click',e=>{const d=e.target.dataset.copy;if(!d)return;const t=e.target,el=$(d);const done=x=>{t.textContent=x;setTimeout(()=>t.textContent='Copy',1600)};(navigator.clipboard?navigator.clipboard.writeText(el.textContent):Promise.reject()).then(()=>done('Copied'),()=>{const r=document.createRange();r.selectNodeContents(el);const s2=getSelection();s2.removeAllRanges();s2.addRange(r);done('Selected')})});
+const mb=(l,m,r)=>`<div class="bar"><span style="color:#4da3ff">${l}</span><em>${m}</em><span style="color:#4da3ff">${r}</span></div>`;
+$('pa').innerHTML=[
+S(1,'<p>Install <b>MacroDroid</b> from Google Play. Open it and allow the permissions it asks for. They are needed so it can run in the background and save a file.</p>',mb('','MacroDroid','')+'<div class="grp">'+rw('Macros','',1)+rw('Variables')+rw('Settings')+'</div>'),
+S(2,'<p>Tap <b>Add Macro</b>. Under <b>Triggers</b> tap the <b>+</b>, then choose <b>Date/Time</b> and <b>Day/Time</b>.</p><p>Pick <b>6:00 AM</b> and tick every day of the week. Confirm.</p>',mb('Cancel','New macro','Done')+'<div class="grp">'+rw('Trigger','Day/Time 06:00',1)+rw('Days','Every day')+'</div><div class="grp">'+rw('Actions','+')+rw('Constraints','+')+'</div>'),
+S(3,'<p>Under <b>Actions</b> tap <b>+</b>, then <b>Web Interactions</b> and <b>HTTP Request</b>. Set the request type to <b>GET</b> and paste your wallpaper link.</p>'+cp('(your wallpaper link from the top)','ca3')+'<p>Turn on <b>Block next actions until complete</b> and <b>Save HTTP response to file</b>. For the file, pick the Download folder and name it <b>streakwall.png</b>.</p>',mb('Cancel','HTTP Request','Ok')+'<div class="grp">'+rw('Request type','GET')+rw('URL','your link',1)+rw('Block next actions','<span class="tog on"></span>',1)+rw('Save response to file','<span class="tog on"></span>',1)+rw('File','Download/streakwall.png')+'</div>'),
+S(4,'<p>Add a second action: <b>Device Settings</b>, then <b>Set Wallpaper</b>. Choose <b>Image</b>, pick <b>Lock screen</b>, and select the same file, <b>Download/streakwall.png</b>.</p><div class="tip warn">The file name and folder must be identical in both actions, including capital letters.</div>',mb('Cancel','Set Wallpaper','Ok')+'<div class="grp">'+rw('Type','Image')+rw('Apply to','Lock screen',1)+rw('Image file','Download/streakwall.png',1)+'</div>'),
+S(5,'<p>Name the macro <b>Streakwall</b> and tap the green tick to save. To test now, open the macro list, tap the <b>three dots</b> on Streakwall and choose <b>Test macro</b>. Lock your phone to see the result.</p>',mb('','Macros','')+'<div class="grp">'+rw('Streakwall','&#8942;',1)+'</div><div class="act" style="text-align:center;background:#1c1c1e">Test macro</div>'),
+S(6,'<p>Let it run in the background. Open Android <b>Settings &gt; Apps &gt; MacroDroid &gt; Battery</b> and choose <b>Unrestricted</b> (or turn off battery optimisation). Without this, some phones skip the early-morning run.</p><div class="tip">Tip: make your lock screen clock small so it does not sit on your cards. On a Pixel: press and hold the home screen, Wallpaper &amp; style, Lock screen, Clock, then turn off Large. On a Galaxy: press and hold the lock screen, Edit, and tap the clock to resize it.</div>',mb('&lsaquo;','Battery','')+'<div class="grp">'+rw('Unrestricted','<span class="tog on"></span>',1)+rw('Optimised','<span class="tog"></span>')+'</div>')
+].join('');
+$('pt').innerHTML=[
+S(1,'<p>In Tasker, open <b>Profiles</b>, tap <b>+</b>, choose <b>Time</b>, set <b>From 06:00</b> and <b>To 06:01</b>. Tasker asks for a new task. Name it Streakwall.</p>',mb('','Profiles','+')+'<div class="grp">'+rw('Time','06:00 - 06:01',1)+'</div>'),
+S(2,'<p>In the task add <b>Net &gt; HTTP Request</b>. Method <b>GET</b>, paste your link in <b>URL</b>. In <b>File To Save With Output</b> pick <b>Download/streakwall.png</b>. Tasker will write the picture to that file instead of a variable.</p>'+cp('(your wallpaper link from the top)','ca4'),mb('','HTTP Request','')+'<div class="grp">'+rw('Method','GET')+rw('URL','your link',1)+rw('File To Save With Output','Download/streakwall.png',1)+'</div>'),
+S(3,'<p>Add <b>Display &gt; Set Wallpaper</b> and pick the same file. Run the task once with the play button, then lock your phone to check.</p>',mb('','Set Wallpaper','')+'<div class="grp">'+rw('Image','Download/streakwall.png',1)+'</div>')
+].join('');
+$('p5').innerHTML=[
+S(1,'<p>On the <a href="/" style="color:var(--g)">setup page</a>, open step 03 <b>Integrations</b>. Switch on <b>Weather and air quality</b> and/or <b>Sunrise and sunset</b>, then tap <b>+ Weather card</b> or <b>+ Sun card</b>. Both start on <b>Pune</b>.</p>',web('Integrations','<div class="in h">+ Weather card</div><div class="in h">+ Sun card</div>')),
+S(2,'<p>To change the place, type a city in the card and tap <b>Find</b>. The preview updates. The data refreshes about once an hour.</p><div class="tip">Weather and AQI come from Open-Meteo.com, which is free for non-commercial use and needs no key. Air quality is CAMS data. The card carries a small Open-Meteo credit.</div>',web('Weather card','<div class="in h">Place &nbsp; Mumbai &nbsp; [Find]</div><div class="in">Found: Mumbai, Maharashtra, India</div>'))
+].join('');
+$('p6').innerHTML=[
+S(1,'<p>Open the Oura developer portal (<b>developer.ouraring.com</b>) and sign in with your Oura account. Create a new application under <b>My Applications</b>.</p>',web('Oura developer','<div class="in">My Applications</div><div class="in h">+ New application</div>')),
+S(2,'<p>Name it anything. Add this as the <b>Redirect URI</b>, exactly, and allow the <b>daily</b> scope:</p>'+cp('(this site)/api/callback','co2'),web('New application','<div class="in">Name &nbsp; Streakwall</div><div class="in h">Redirect URI &nbsp; your-site/api/callback</div><div class="in h">&#9745; daily</div>')),
+S(3,'<p>Copy the <b>Client ID</b> and <b>Client Secret</b>.</p>',web('Streakwall','<div class="in h">Client ID &nbsp; XXXXXXXX</div><div class="in h">Client Secret &nbsp; &bull;&bull;&bull;&bull;&bull;&bull;</div>')),
+S(4,'<p>In step 03 <b>Integrations</b> on the <a href="/" style="color:var(--g)">setup page</a>, switch <b>Oura</b> on, paste both, tap <b>Save and connect Oura</b> and <b>Allow</b>, then tap <b>+ Sleep card</b>.</p><div class="tip">An Oura app can serve up to 10 people before Oura asks for approval, which is plenty for you. Data refreshes about once an hour.</div>',web('Oura','<div class="in">Streakwall wants to read your daily sleep</div><div class="in h">Allow</div>'))
+].join('');
+
+// fill placeholders with this site
+for(const [k,v] of [['c2',location.host],['c3',location.origin+'/api/callback'],['co2',location.origin+'/api/callback']])$(k).textContent=v;
+if(id){$('c5').textContent=location.origin+'/api/wallpaper?id='+id;$('wl2').textContent=location.origin+'/api/wallpaper?id='+id;['ca3','ca4'].forEach(k=>$(k).textContent=location.origin+'/api/wallpaper?id='+id)}
+for(const el of document.querySelectorAll('.web .in.h')){el.innerHTML=el.innerHTML.replace('your-site/api/callback',location.origin+'/api/callback').replace('your-site',location.host)}
+</script></body></html>

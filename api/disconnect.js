@@ -1,0 +1,16 @@
+// POST {id, edit, p:'strava'|'whoop'|'oura', keys?:bool} -> turns the integration off and forgets its tokens (and keys if keys:true)
+const {limit}=require('../lib/rate');const store=require('../lib/store');const {enc,dec,sha,same}=require('../lib/crypto');const {body,json,INTEG}=require('../lib/util');
+// cache keys per provider (WHOOP numbers live under w2:, w: is the older key)
+const CK={strava:['s:'],whoop:['w2:','w:'],oura:['o:']};
+module.exports=async(req,res)=>{
+  if(limit(req,res,'disconnect',30,600000))return;
+  if(req.method!=='POST')return json(res,405,{error:'POST only'});
+  const b=await body(req);if(!b)return json(res,413,{error:'too big'});const rec=await store.get('u:'+b.id);
+  if(!rec||!same(rec.eh,sha(b.edit||'')))return json(res,403,{error:'bad link'});
+  if(!CK[b.p])return json(res,400,{error:'unknown integration'});
+  const sec=rec.sec?dec(rec.sec):{};
+  if(sec[b.p]){if(b.keys)delete sec[b.p];else sec[b.p].rt='';}
+  rec.sec=enc(sec);
+  const c=rec.cfg;c.integ=c.integ||{};for(const k of INTEG)c.integ[k]=!!c.integ[k];c.integ[b.p]=false;
+  await store.set('u:'+rec.id,rec);for(const k of CK[b.p])await store.del(k+rec.id).catch(()=>{});
+  json(res,200,{ok:true,integ:c.integ,connected:{strava:!!(sec.strava&&sec.strava.rt),whoop:!!(sec.whoop&&sec.whoop.rt),oura:!!(sec.oura&&sec.oura.rt)},hasKeys:{strava:!!sec.strava,whoop:!!sec.whoop,oura:!!sec.oura}});};
