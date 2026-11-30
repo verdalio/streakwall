@@ -135,5 +135,15 @@
     }
    ]
   }
+ ],
+ "rewrites": [
+  {
+   "source": "/athlete",
+   "destination": "/athletes.html"
+  },
+  {
+   "source": "/athletes",
+   "destination": "/athletes.html"
+  }
  ]
 }

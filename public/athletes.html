@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head><link rel="preload" href="/fonts/Inter.ttf" as="font" type="font/ttf" crossorigin><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Athletes: goal presets for runners, triathletes, cyclists and more | Streakwall</title><meta name="description" content="Pick a preset for your sport and Streakwall fills in your goal and cards. Running, triathlon, cycling, swimming, strength, hybrid and hiking."><link rel="canonical" href="https://streakwall.vercel.app/athletes"><meta name="robots" content="index,follow,max-image-preview:large"><meta property="og:type" content="website"><meta property="og:site_name" content="Streakwall"><meta property="og:title" content="Athletes: goal presets for your sport | Streakwall"><meta property="og:description" content="Pick a preset for your sport and Streakwall fills in your goal and cards. Free, no account."><meta property="og:url" content="https://streakwall.vercel.app/athletes"><meta property="og:image" content="https://streakwall.vercel.app/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0a0a0a"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+@font-face{font-family:'Inter';font-weight:200 800;font-display:swap;src:url(/fonts/Inter.ttf) format('truetype')}
+:root{--g:#9dc783;--r:#ff4326;--m:#8f8b84;--l:#262626;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}body{margin:0;background:#0a0a0a;color:#f1efeb;font:15px/1.6 'Inter',sans-serif}
+header{max-width:900px;margin:0 auto;padding:28px 24px 0;display:flex;justify-content:space-between;align-items:center;color:var(--m);font-size:12px;letter-spacing:.2em}header a{color:var(--m);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}header a:hover{color:#f1efeb}
+main{max-width:900px;margin:0 auto;padding:24px}
+h1{font:800 clamp(52px,10vw,96px)/.95 'Inter';margin:16px 0 8px;text-transform:uppercase}h1 i{font:300 .42em 'Inter';display:block;color:var(--g);text-transform:none;margin-top:10px}
+.lim{border-left:2px solid var(--g);padding:2px 0 2px 12px;color:#bdbab3;font-size:14px;margin:22px 0 0;max-width:620px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0 8px}
+.tabs button{font:inherit;font-size:14px;color:#f1efeb;background:none;border:1px solid var(--l);padding:10px 14px;min-height:44px;cursor:pointer}.tabs button:hover{border-color:var(--g)}.tabs button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#0a0a0a;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin:16px 0 0}
+.pc{border:1px solid var(--l);background:#0f0f0f;padding:18px;display:flex;flex-direction:column;gap:6px}
+.pc h2{margin:0;font:800 22px/1.1 'Inter';text-transform:uppercase;display:flex;justify-content:space-between;gap:10px;align-items:baseline;border:0;padding:0;color:#f1efeb;letter-spacing:0}.pc h2 span{font:400 12px 'Inter';letter-spacing:.12em;color:var(--g);text-transform:none;white-space:nowrap}
+.pc p{margin:0;color:#bdbab3;font-size:14px}.pc .tr{color:var(--m);font-size:13px}.pc .tr b{color:#f1efeb;font-weight:600}
+.go{display:block;margin-top:10px;background:var(--g);color:#0a0a0a;font-weight:700;letter-spacing:.08em;text-align:center;text-decoration:none;padding:13px 16px;min-height:44px;font-size:13px}.go:hover{opacity:.88}
+.q{margin:36px 0 0;border-top:1px solid var(--l);padding-top:18px}.q h3{font:400 12px 'Inter';letter-spacing:.2em;color:var(--m);margin:0 0 6px;text-transform:uppercase}
+.q figure{margin:0;padding:12px 0}.q blockquote{margin:0;font-size:17px;line-height:1.5;max-width:640px}.q figcaption{color:var(--m);font-size:12px;margin-top:6px}.q figcaption b{color:var(--g);font-weight:600}.q a{color:var(--m)}.q a:hover{color:#f1efeb}
+.foot{margin:48px 0 0;border-top:1px solid var(--l);padding:20px 0 48px;color:var(--m);font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.foot a{color:var(--m)}
+
+.sg{margin:36px 0 0;border-top:1px solid var(--l);padding-top:14px}.sg summary{cursor:pointer;font:400 12px 'Inter';letter-spacing:.2em;color:var(--m);text-transform:uppercase;min-height:32px}.sg .note{color:var(--m);font-size:13px}.sg .note a{color:var(--g)}
+.gt{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}.gt p{margin:0;color:#bdbab3;max-width:560px;font-size:14px}
+.gt .btn{margin:0;text-decoration:none;display:inline-block;font-size:13px;padding:12px 18px;border:1px solid var(--g);color:var(--g)}
+.gg{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
+.gg a{display:block;border:1px solid var(--l);background:#0f0f0f;padding:14px 16px;text-decoration:none;color:#f1efeb;min-height:44px}.gg a:hover{border-color:var(--g)}
+.gg b{display:block;font-weight:600}.gg span{display:block;color:var(--m);font-size:13px;line-height:1.4;margin-top:4px}.gg em{font-style:normal;color:var(--g);font-size:11px;letter-spacing:.15em;display:block;margin-bottom:6px}
+@media(max-width:860px){.gg{grid-template-columns:1fr 1fr}}@media(max-width:480px){.gg{grid-template-columns:1fr}}
+
+.adv{margin-top:12px;border-top:1px solid var(--l);padding-top:10px}.adv summary{cursor:pointer;color:var(--m);font-size:12px;letter-spacing:.12em;text-transform:uppercase;min-height:28px}
+.adv .f{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.adv label{display:block;color:var(--m);font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}
+.adv input,.adv select{width:100%;background:#0f0f0f;color:#f1efeb;border:1px solid var(--l);padding:10px;font:inherit;font-size:14px;min-height:40px}
+:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+@media(max-width:560px){main{padding:16px}header{padding:20px 16px 0}.grid{grid-template-columns:1fr}h1{font-size:68px}}
+</style></head><body>
+<header><a href="/">&larr; STREAKWALL</a><span>ATHLETES</span></header>
+<main>
+<h1>Athletes<i>Pick your sport. Pick a preset. Tune it.</i></h1>
+<p class="lim">A preset fills in your goal and cards, and you can change everything. Strava distance covers runs, walks and hikes, rides (not e-bikes) and swims. Strength, stretching and sleep are habits you tick yourself.</p>
+<div class="tabs" id="tabs" role="group" aria-label="Sport"></div>
+<div class="grid" id="grid"></div>
+<section class="q" id="q" aria-live="polite"></section>
+<details class="sg" id="guides"><summary>Setup guides</summary><div class="gt"><p>Make your link, add it to your phone once, and optionally connect your apps. About ten minutes. Each card opens the step by step guide.</p><a class="btn" href="/streakwall-guide.pdf" download>DOWNLOAD THE GUIDE (PDF)</a></div><div class="gg"><a href="/guide.html#phone"><em>PHONE</em><b>iPhone</b><span>A Shortcut plus a 6:00 AM automation.</span></a><a href="/guide.html#android"><em>PHONE</em><b>Android</b><span>MacroDroid, or Tasker if you have it.</span></a><a href="/guide.html#strava"><em>CONNECT</em><b>Strava</b><span>Your own free Strava app for real kilometres.</span></a><a href="/guide.html#whoop"><em>CONNECT</em><b>WHOOP</b><span>Your own free WHOOP developer app.</span></a><a href="/guide.html#oura"><em>CONNECT</em><b>Oura</b><span>Sleep time and score from your own app.</span></a><a href="/guide.html#watch"><em>CONNECT</em><b>Garmin and COROS</b><span>Link them to Strava, then use Strava.</span></a><a href="/guide.html#t75"><em>TEMPLATE</em><b>75 Hard</b><span>Daily rules and a 75 day grid.</span></a><a href="/guide.html#wx"><em>CARDS</em><b>Weather and sun</b><span>Weather, air quality, sunrise, sunset.</span></a></div><p class="note" style="margin-top:18px">Every integration is off until you switch it on. You create your own free developer app, so nothing is shared with anyone. <a href="/guide.html">Open the full guide</a></p></details>
+<div class="foot"><span>Presets are starting points, not coaching or medical advice.</span><a href="/guide.html">Setup guide</a></div>
+</main>
+<script src="/athletes-data.js"></script>
+<script>
+const A=window.ATHLETES,$=id=>document.getElementById(id);
+const e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let cur=(location.hash.slice(1)&&A.sports.some(s=>s.id===location.hash.slice(1)))?location.hash.slice(1):A.sports[0].id;
+const advHtml=p=>`<details class="adv"><summary>Advanced</summary><div class="f">${p.goal.weeks?`<div><label>Weeks to goal</label><input type="number" min="1" max="104" data-a="weeks" placeholder="${p.goal.weeks}" aria-label="Weeks to goal"></div>`:''}<div><label>Accent</label><select data-a="accent" aria-label="Accent"><option value="">Preset default</option><option>green</option><option>red</option><option>blue</option><option>amber</option><option>violet</option></select></div><div><label>Add a quote</label><select data-a="tone" aria-label="Quote tone"><option value="">No quote</option><option value="any">All kinds</option><option value="easy">Easy</option><option value="moderate">Moderate</option><option value="hardcore">Hardcore</option><option value="empathy">Empathy</option></select></div></div></details>`;
+function show(id){cur=id;history.replaceState(null,'','#'+id);
+ $('tabs').innerHTML=A.sports.map(s=>`<button type="button" data-s="${s.id}" aria-pressed="${s.id===id}">${e(s.name)}</button>`).join('');
+ $('grid').innerHTML=A.presets.filter(p=>p.sport===id).map(p=>`<article class="pc"><h2>${e(p.name)}<span>${e(p.len)}</span></h2><p>${e(p.desc)}</p><div class="tr">${p.tracks?`<b>Strava:</b> ${e(p.tracks)}<br>`:''}${p.ticks?`<b>You tick:</b> ${e(p.ticks)}`:''}</div>${advHtml(p)}<a class="go" data-p="${e(p.id)}" href="/?preset=${encodeURIComponent(p.id)}#build">USE THIS PRESET</a></article>`).join('');
+ const qs=A.quotes.filter(x=>x.sport===id).sort(()=>Math.random()-.5).slice(0,3);
+ $('q').innerHTML=qs.length?`<h3>In their words</h3>`+qs.map(x=>`<figure><blockquote>\u201c${e(x.text)}\u201d</blockquote><figcaption><b>${e(x.who)}</b> · <a href="${e(x.url)}" target="_blank" rel="noopener noreferrer">${e(x.src)}</a></figcaption></figure>`).join(''):'';}
+$('grid').addEventListener('input',ev=>{const art=ev.target.closest('article');if(!art||!ev.target.dataset.a)return;const q=new URLSearchParams();art.querySelectorAll('[data-a]').forEach(i=>{if(i.value)q.set(i.dataset.a,i.value)});const g=art.querySelector('.go'),id=g.dataset.p;g.href='/?preset='+encodeURIComponent(id)+(q.toString()?'&'+q.toString():'')+'#build';});
+$('tabs').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)show(b.dataset.s)});
+show(cur);
+</script>
+</body></html>

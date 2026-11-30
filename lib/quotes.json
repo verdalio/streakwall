@@ -1,0 +1,276 @@
+[
+ {
+  "text": "No human is limited.",
+  "who": "Eliud Kipchoge",
+  "sport": "running",
+  "tone": [
+   "easy"
+  ],
+  "src": "INEOS 1:59 Challenge",
+  "url": "https://www.ineos159challenge.com/no-limits/"
+ },
+ {
+  "text": "The man who can drive himself further once the effort gets painful is the man who will win.",
+  "who": "Roger Bannister",
+  "sport": "running",
+  "tone": [
+   "hardcore"
+  ],
+  "src": "Sir Roger Bannister, official site",
+  "url": "https://www.sirrogerbannister.com/quotes"
+ },
+ {
+  "text": "Seven times I have tried, I have come back and tried again, not with pride and force, not as a soldier to an enemy, but with love, as a child climbs onto the lap of its mother.",
+  "who": "Tenzing Norgay",
+  "sport": "hiking",
+  "tone": [
+   "empathy"
+  ],
+  "src": "Tenzing Norgay Sherpa Foundation",
+  "url": "https://tenzingsherpafoundation.com/about-tenzing/quotes/"
+ },
+ {
+  "text": "I never asked how high I would go, just how I would do it.",
+  "who": "Reinhold Messner",
+  "sport": "hiking",
+  "tone": [
+   "moderate"
+  ],
+  "src": "The Guardian, 30 March 2003",
+  "url": "https://www.theguardian.com/world/2003/mar/30/everest.magazine"
+ },
+ {
+  "text": "I don't like to think in terms of limits.",
+  "who": "Chris Froome",
+  "sport": "cycling",
+  "tone": [
+   "easy"
+  ],
+  "src": "INEOS 1:59 Challenge, 2019",
+  "url": "https://www.ineos159challenge.com/news/chris-froome-supports-eliud-kipchoge-in-his-bid-to-inspire-the-world-that-no-human-is-limited"
+ },
+ {
+  "text": "I don't want to put a limit on anything. The more you dream the more you achieve.",
+  "who": "Michael Phelps",
+  "sport": "swimming",
+  "tone": [
+   "easy"
+  ],
+  "src": "The Guardian, 2 August 2004",
+  "url": "https://www.theguardian.com/sport/2004/aug/02/athensolympics2004.olympicgames1"
+ },
+ {
+  "text": "Consistency is something that I strive for and that's always a motivator for me.",
+  "who": "Katie Ledecky",
+  "sport": "swimming",
+  "tone": [
+   "easy"
+  ],
+  "src": "Olympics.com interview, 2024",
+  "url": "https://www.olympics.com/en/news/exclusive-katie-ledecky-keys-to-success-la-28"
+ },
+ {
+  "text": "If you can go through this pain barrier, you may get to be a champion.",
+  "who": "Arnold Schwarzenegger",
+  "sport": "strength",
+  "tone": [
+   "hardcore"
+  ],
+  "src": "Pumping Iron (1977), film dialogue",
+  "url": "https://www.schwarzenegger.com/filmography/movie/pumping-iron",
+  "hold": true
+ },
+ {
+  "text": "It's so empowering to defy your own perceptions of what is possible and to keep on opening doors within yourself that you didn't know even existed.",
+  "who": "Chrissie Wellington",
+  "sport": "triathlon",
+  "tone": [
+   "moderate",
+   "empathy"
+  ],
+  "src": "The Guardian, 20 February 2012",
+  "url": "https://www.theguardian.com/sport/2012/feb/20/chrissie-wellington-ironman-triathlete"
+ },
+ {
+  "text": "I found it useful to break the Ironman marathon into small pieces.",
+  "who": "Jan Frodeno",
+  "sport": "triathlon",
+  "tone": [
+   "easy"
+  ],
+  "src": "220 Triathlon",
+  "url": "https://www.220triathlon.com/training/long-distance/jan-frodeno-s-10-top-tips-for-stepping-up-to-iron-distance"
+ },
+ {
+  "text": "If you're so stressed about how hard a workout is going to be, you might never end up doing it.",
+  "who": "Lauren Weeks",
+  "sport": "hybrid",
+  "tone": [
+   "moderate"
+  ],
+  "src": "The Hybrid Letter, 6 October 2023",
+  "url": "https://www.hybridletter.com/p/the-training-secrets-of-three-time"
+ },
+ {
+  "text": "Most situations in life aren't that big.",
+  "who": "David Goggins",
+  "sport": "any",
+  "tone": [
+   "easy",
+   "empathy"
+  ],
+  "src": "From 300lbs to a Navy SEAL, Big Think",
+  "url": "https://bigthink.com/videos/david-goggins-to-win-in-life-win-the-war-in-your-mind-navy-seal/"
+ },
+ {
+  "text": "We can do a lot more than we think.",
+  "who": "David Goggins",
+  "sport": "any",
+  "tone": [
+   "moderate"
+  ],
+  "src": "From 300lbs to a Navy SEAL, Big Think",
+  "url": "https://bigthink.com/videos/david-goggins-to-win-in-life-win-the-war-in-your-mind-navy-seal/"
+ },
+ {
+  "text": "Most walls have a door or a window.",
+  "who": "David Goggins",
+  "sport": "any",
+  "tone": [
+   "moderate"
+  ],
+  "src": "From 300lbs to a Navy SEAL, Big Think",
+  "url": "https://bigthink.com/videos/david-goggins-to-win-in-life-win-the-war-in-your-mind-navy-seal/"
+ },
+ {
+  "text": "I could have lived the rest of my life being a 300-pound person, never knowing what was truly inside of me.",
+  "who": "David Goggins",
+  "sport": "any",
+  "tone": [
+   "moderate"
+  ],
+  "src": "From 300lbs to a Navy SEAL, Big Think",
+  "url": "https://bigthink.com/videos/david-goggins-to-win-in-life-win-the-war-in-your-mind-navy-seal/"
+ },
+ {
+  "text": "No one is really giving 100 percent.",
+  "who": "David Goggins",
+  "sport": "any",
+  "tone": [
+   "hardcore"
+  ],
+  "src": "From 300lbs to a Navy SEAL, Big Think",
+  "url": "https://bigthink.com/videos/david-goggins-to-win-in-life-win-the-war-in-your-mind-navy-seal/"
+ },
+ {
+  "text": "There's no magic pill or a magic potion.",
+  "who": "David Goggins",
+  "sport": "any",
+  "tone": [
+   "hardcore"
+  ],
+  "src": "Huberman Lab, episode transcript",
+  "url": "https://www.hubermanlab.com/episode/david-goggins-how-to-build-immense-inner-strength"
+ },
+ {
+  "text": "All you can do is outwork the man that God created or woman in you.",
+  "who": "David Goggins",
+  "sport": "any",
+  "tone": [
+   "hardcore"
+  ],
+  "src": "Huberman Lab, episode transcript",
+  "url": "https://www.hubermanlab.com/episode/david-goggins-how-to-build-immense-inner-strength"
+ },
+ {
+  "text": "When you weren't given the gifts, the only thing you can do in life is stay hard.",
+  "who": "David Goggins",
+  "sport": "any",
+  "tone": [
+   "hardcore"
+  ],
+  "src": "Huberman Lab, episode transcript",
+  "url": "https://www.hubermanlab.com/episode/david-goggins-how-to-build-immense-inner-strength"
+ },
+ {
+  "text": "Long-distance running is not a matter of winning against others.",
+  "who": "Haruki Murakami",
+  "sport": "running",
+  "tone": [
+   "moderate"
+  ],
+  "src": "Spiegel interview, 20 Feb 2008",
+  "url": "https://www.spiegel.de/international/world/spiegel-interview-with-haruki-murakami-when-i-run-i-am-in-a-peaceful-place-a-536608.html"
+ },
+ {
+  "text": "Am I better than I was last time?",
+  "who": "Haruki Murakami",
+  "sport": "running",
+  "tone": [
+   "moderate"
+  ],
+  "src": "Spiegel interview, 20 Feb 2008",
+  "url": "https://www.spiegel.de/international/world/spiegel-interview-with-haruki-murakami-when-i-run-i-am-in-a-peaceful-place-a-536608.html"
+ },
+ {
+  "text": "Exerting yourself to the limit over and over again, that is the essence of running.",
+  "who": "Haruki Murakami",
+  "sport": "running",
+  "tone": [
+   "hardcore"
+  ],
+  "src": "Spiegel interview, 20 Feb 2008",
+  "url": "https://www.spiegel.de/international/world/spiegel-interview-with-haruki-murakami-when-i-run-i-am-in-a-peaceful-place-a-536608.html"
+ },
+ {
+  "text": "It is an inevitable torment which I deliberately take upon myself.",
+  "who": "Haruki Murakami",
+  "sport": "running",
+  "tone": [
+   "hardcore"
+  ],
+  "src": "Spiegel interview, 20 Feb 2008",
+  "url": "https://www.spiegel.de/international/world/spiegel-interview-with-haruki-murakami-when-i-run-i-am-in-a-peaceful-place-a-536608.html"
+ },
+ {
+  "text": "I just tell myself once in a while: Haruki, you'll make it.",
+  "who": "Haruki Murakami",
+  "sport": "running",
+  "tone": [
+   "empathy"
+  ],
+  "src": "Spiegel interview, 20 Feb 2008",
+  "url": "https://www.spiegel.de/international/world/spiegel-interview-with-haruki-murakami-when-i-run-i-am-in-a-peaceful-place-a-536608.html"
+ },
+ {
+  "text": "For me it's a matter of being satisfied with myself.",
+  "who": "Haruki Murakami",
+  "sport": "running",
+  "tone": [
+   "easy",
+   "empathy"
+  ],
+  "src": "Spiegel interview, 20 Feb 2008",
+  "url": "https://www.spiegel.de/international/world/spiegel-interview-with-haruki-murakami-when-i-run-i-am-in-a-peaceful-place-a-536608.html"
+ },
+ {
+  "text": "It's okay to feel demoralized. It's okay to feel like you can't go on.",
+  "who": "Scott Jurek",
+  "sport": "running",
+  "tone": [
+   "empathy"
+  ],
+  "src": "iRunFar interview, 13 Aug 2015",
+  "url": "https://www.irunfar.com/scott-jurek-post-appalachian-trail-speed-record-interview"
+ },
+ {
+  "text": "How can I break it down into smaller chunks?",
+  "who": "Scott Jurek",
+  "sport": "running",
+  "tone": [
+   "easy"
+  ],
+  "src": "iRunFar interview, 13 Aug 2015",
+  "url": "https://www.irunfar.com/scott-jurek-post-appalachian-trail-speed-record-interview"
+ }
+]
