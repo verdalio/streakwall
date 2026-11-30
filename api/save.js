@@ -6,7 +6,7 @@ module.exports=async(req,res)=>{
   const b=await body(req);if(!b)return json(res,413,{error:'too big'});let rec=null,edit=b.edit;
   if(b.id){rec=await store.get('u:'+b.id);if(!rec||!same(rec.eh,sha(b.edit||'')))return json(res,403,{error:'bad link'});}
   else{rec={id:rid(),eh:'',cfg:null,sec:''};edit=rid();rec.eh=sha(edit);}
-  const old=rec.cfg;rec.cfg=cleanCfg(b.cfg);if(!rec.cfg.integ)rec.cfg.integ={strava:false,whoop:false,oura:false,coros:false,weather:false,sun:false,race:false};
+  const old=rec.cfg;rec.cfg=cleanCfg(b.cfg);{const g=rec.cfg.goal;if(g&&g.date&&!g.start&&!g.days)g.start=new Date(Date.now()+19800000).toISOString().slice(0,10);}if(!rec.cfg.integ)rec.cfg.integ={strava:false,whoop:false,oura:false,coros:false,weather:false,sun:false,race:false};
   const mondayIST=()=>{const n=new Date(Date.now()+19800000);const m=Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate())-((n.getUTCDay()+6)%7)*86400000;return new Date(m).toISOString().slice(0,10)};
   const keep=(old&&old.cards||[]).filter(c=>c.t==='plan');rec.cfg.cards.forEach(c=>{if(c.t==='plan'){const o=keep.find(x=>x.dist===c.dist&&x.start);c.start=o?o.start:mondayIST();if(!c.base&&o&&o.base)c.base=o.base;}});
   const sec=rec.sec?dec(rec.sec):{};
