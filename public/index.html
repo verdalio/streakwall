@@ -67,7 +67,7 @@ footer{max-width:1040px;margin:48px auto 0;padding:24px 24px 56px;color:var(--m)
 @media(max-width:560px){.ph{max-width:230px!important}.hp{max-width:250px}.how{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:22px;font-size:12px;line-height:1.35}.how li{display:block}.how b{display:block;margin:0 0 2px}}
 
 </style></head><body>
-<header><span>STREAKWALL</span><nav><a href="/guide.html">Guide</a><a href="/athletes">Athletes</a><a href="#faq">FAQ</a></nav></header>
+<header><span>STREAKWALL</span><nav><a href="/guide.html">Guide</a><a href="/athletes">Athletes</a><a href="#vision">Vision board</a><a href="#faq">FAQ</a></nav></header>
 <section class="hero"><div class="ht">
 <p class="kick">FREE · NO ACCOUNT · NO ADS</p>
 <h1>Streakwall<i>Your goal, on your lock screen. Every day.</i></h1>
@@ -143,6 +143,23 @@ footer{max-width:1040px;margin:48px auto 0;padding:24px 24px 56px;color:var(--m)
 <div class="ph"><img id="pv" alt="Live preview of your wallpaper" loading="lazy" width="1179" height="2556"><p class="stat" id="pverr" role="status" aria-live="polite"></p><p class="stat" id="fitn" role="status" aria-live="polite" style="color:#e8a33d"></p><label class="gtog" style="margin-top:12px;display:flex;gap:10px;align-items:center"><input id="guide" type="checkbox" style="width:22px;min-height:22px;flex:none"> Show lock screen guide (clock, widgets, buttons)</label></div></main>
 
 <button class="pvj" id="pvj" type="button">SEE PREVIEW</button>
+<section id="vision"><style>
+#vision{max-width:1040px;margin:56px auto 0;padding:0 24px}#vision h2{margin-top:0}#vision .vbg{display:grid;grid-template-columns:1fr 300px;gap:40px;align-items:start}
+#vision .vbt{display:grid;grid-template-columns:minmax(0,1fr) 78px 44px;gap:8px;margin:6px 0;align-items:center}
+#vision canvas{width:100%;height:auto;display:block;border:1px solid #222;border-radius:14px;aspect-ratio:4/5}
+@media(max-width:860px){#vision .vbg{grid-template-columns:1fr}#vision .vbp{order:-1;max-width:300px;margin:0 auto}}
+@media(max-width:560px){#vision{padding:0 16px}#vision .vbt{grid-template-columns:minmax(0,1fr) 78px 44px}}
+</style><h2>VISION BOARD</h2>
+<p class="sub">Up to six tiles of what you are aiming for. Download it as a lock screen wallpaper or a 1080x1350 image to share. It is drawn in your browser and saved only on this device.</p>
+<div class="vbg"><div>
+<label for="vb-title">BOARD TITLE</label><input id="vb-title" maxlength="28">
+<label for="vb-theme">PROMPTS</label><div class="row"><select id="vb-theme"></select><button class="btn ghost sm" id="vb-theme-go" type="button" style="min-height:46px">Add a prompt</button></div>
+<div class="adds"><button class="btn ghost sm" id="vb-blank" type="button">+ Write my own</button><button class="btn ghost sm" id="vb-clear" type="button">Clear</button></div>
+<p class="stat" id="vb-count" style="margin-top:10px"></p><div id="vb-tiles"></div><p class="stat" id="vb-msg" role="status" aria-live="polite"></p>
+<label for="vb-lay">LAYOUT</label><select id="vb-lay"></select>
+<label for="vb-phone">WALLPAPER SIZE</label><select id="vb-phone"></select>
+<div class="ibtns"><button class="btn sm" id="vb-wall" type="button">Download wallpaper</button><button class="btn ghost sm" id="vb-png" type="button">Share image (1080x1350)</button></div>
+</div><div class="vbp"><canvas id="vb-cv" width="540" height="675" aria-label="Vision board preview"></canvas></div></div></section>
 <section class="priv"><p><b>Privacy in short.</b> No account, no email, no ads and no tracking scripts from us. We store your settings, plus your Strava, WHOOP, Oura or Garmin keys and your COROS tokens in encrypted form, only if you connect them. Integrations are off until you switch them on. Delete everything any time with your private edit link.</p></section>
 <section id="faq"><h2>FAQ</h2>
 <details><summary>Is it really free?</summary><p>Yes. There is no price, no ads and no paid tier. It runs on free hosting. The weather source (Open-Meteo) only allows non-commercial use, so Streakwall is built to stay free.</p></details>
@@ -160,6 +177,7 @@ footer{max-width:1040px;margin:48px auto 0;padding:24px 24px 56px;color:var(--m)
 <script src="/phones.js"></script>
 <script src="/athletes-data.js"></script>
 <script src="/goals-data.js"></script>
+<script src="/vision.js"></script>
 <script>
 const $=i=>document.getElementById(i);
 // POST JSON; never throws, so a network failure shows a message instead of doing nothing
