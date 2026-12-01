@@ -138,6 +138,10 @@
  ],
  "rewrites": [
   {
+   "source": "/wallpaper.png",
+   "destination": "/api/w"
+  },
+  {
    "source": "/quote-wallpaper.png",
    "destination": "/api/quote-wallpaper"
   },

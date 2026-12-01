@@ -49,14 +49,14 @@ footer a.by{color:var(--m);text-decoration:none}footer a.by:hover{text-decoratio
 <div id="p0"></div>
 <p class="h2l" id="phone">PART 1</p><h2 class="h2t">iPhone: wallpaper on your lock screen</h2>
 <div class="tip">Your wallpaper link is below. It is private to you, so do not post it. If this box says "your link", go back, tap Save &amp; get my link, and come here from the button that appears.</div>
-<div class="copy"><code id="wl">https://your-site/api/wallpaper?id=YOUR_ID</code><button class="btn" data-copy="wl">Copy</button></div>
+<div class="copy"><code id="wl">https://your-site/wallpaper.png?id=YOUR_ID</code><button class="btn" data-copy="wl">Copy</button></div>
 <div class="tip">A one-tap importable Shortcut is not possible here. Apple only gives out those iCloud links for a Shortcut that someone built and shared from their own Apple account. So you build it once with the steps below, which takes about two minutes.</div>
 
 <div id="p1"></div>
 
 <p class="h2l" id="android">PART 1B</p><h2 class="h2t">Android: wallpaper on your lock screen</h2>
 <div class="tip">Android has no built-in Shortcuts app, so you use a free automation app called MacroDroid. You build one small "macro": every morning it downloads your wallpaper link to a file, then sets that file as your lock screen. About five minutes, once. On the setup page choose an <b>Android</b> phone size before you copy your link.</div>
-<div class="copy"><code id="wl2">https://your-site/api/wallpaper?id=YOUR_ID</code><button class="btn" data-copy="wl2">Copy</button></div>
+<div class="copy"><code id="wl2">https://your-site/wallpaper.png?id=YOUR_ID</code><button class="btn" data-copy="wl2">Copy</button></div>
 <div id="pa"></div>
 <h3 style="margin-top:44px;font-size:26px">Option B: Tasker</h3>
 <p class="sub">If you already use Tasker, you can build the same thing there. It is the same idea: a time trigger, a download, then set the wallpaper.</p>
@@ -111,7 +111,7 @@ footer a.by{color:var(--m);text-decoration:none}footer a.by:hover{text-decoratio
 const $=i=>document.getElementById(i);
 // the hash carries the wallpaper id only. Older links also carried the edit key: drop it from the address bar.
 const h=location.hash.slice(1),id=(h.split('.')[0]||'').replace(/[^A-Za-z0-9_-]/g,'');if(h.includes('.'))history.replaceState(null,'',location.pathname+location.search+(id?'#'+id:''));
-if(id)$('wl').textContent=location.origin+'/api/wallpaper?id='+id;
+if(id)$('wl').textContent=location.origin+'/wallpaper.png?id='+id;
 const cp=(t,i)=>`<div class="copy"><code id="${i}">${t}</code><button class="btn" data-copy="${i}">Copy</button></div>`;
 const bar=(l,m,r)=>`<div class="bar"><span>${l}</span><em>${m}</em><span>${r}</span></div>`;
 const rw=(a,b,hl)=>`<div class="rw${hl?' hl':''}"><span>${a}</span><span class="v">${b||''}</span></div>`;
@@ -131,7 +131,7 @@ S(8,'<p>Tap <b>Done</b>. To test now, open the <b>Shortcuts</b> tab, find the ne
 $('p0').innerHTML=[
 S(1,'<p>On the <a href="/" style="color:var(--g)">setup page</a>, pick your <b>phone size</b>. Pick one step bigger than your phone if you want extra room around the edges.</p>',web('Setup','<div class="in h">Phone &nbsp; iPhone 15 / 16 / Pro</div><div class="in">Look &nbsp; Day grid, green</div>')),
 S(2,'<p>Set your goal name and date, add the cards you want, and check the preview on the right. Tick <b>Show lock screen guide</b> to see where the clock and buttons sit, and keep your cards out of them.</p>',web('Preview','<div class="in">GOAL &nbsp; Half Marathon</div><div class="in h">&#9745; Show lock screen guide</div>')),
-S(3,'<p>Tap <b>Save &amp; get my link</b>. Copy the link and keep your private edit link somewhere safe. It is the only way to change or delete your data later.</p>',web('Your link','<div class="in h">your-site/api/wallpaper?id=...</div><div class="in">Private edit link &nbsp; keep it safe</div>'))
+S(3,'<p>Tap <b>Save &amp; get my link</b>. Copy the link and keep your private edit link somewhere safe. It is the only way to change or delete your data later.</p>',web('Your link','<div class="in h">your-site/wallpaper.png?id=...</div><div class="in">Private edit link &nbsp; keep it safe</div>'))
 ].join('');
 $('p2').innerHTML=[
 S(1,'<p>On a computer or your phone browser, open <b>strava.com/settings/api</b> and log in.</p>',web('strava.com/settings/api','<div class="in">Settings &rsaquo; My API Application</div>')),
@@ -182,6 +182,6 @@ S(2,'<p>Sign in to COROS and allow read access. You come back to the setup page 
 ].join('');
 // fill placeholders with this site
 for(const [k,v] of [['c2',location.host],['c3',location.origin+'/api/callback'],['co2',location.origin+'/api/callback']])$(k).textContent=v;
-if(id){$('c5').textContent=location.origin+'/api/wallpaper?id='+id;$('wl2').textContent=location.origin+'/api/wallpaper?id='+id;['ca3','ca4'].forEach(k=>$(k).textContent=location.origin+'/api/wallpaper?id='+id)}
+if(id){$('c5').textContent=location.origin+'/wallpaper.png?id='+id;$('wl2').textContent=location.origin+'/wallpaper.png?id='+id;['ca3','ca4'].forEach(k=>$(k).textContent=location.origin+'/wallpaper.png?id='+id)}
 for(const el of document.querySelectorAll('.web .in.h')){el.innerHTML=el.innerHTML.replace('your-site/api/callback',location.origin+'/api/callback').replace('your-site',location.host)}
 </script></body></html>

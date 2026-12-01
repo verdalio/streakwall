@@ -245,7 +245,7 @@ function igRender(){for(const k of Object.keys(state.integ)){const el=document.q
    el.querySelector('[data-conn]').style.display=c?'none':'';el.querySelector('[data-disc]').style.display=c?'':'none';el.querySelector('[data-forget]').style.display=h?'':'none';}}
   const n=Object.values(state.integ).filter(Boolean).length;const hd=document.querySelector('h2[data-step="2"]');if(hd)hd.dataset.sum=n?n+' on':'all off';}
 function show(r,silent){if(r.integ)state.integ=Object.assign({},state.integ,r.integ);state.conn=r.connected||{};state.keys=r.hasKeys||{};igRender();
- $('res').style.display='block';$('wl').textContent=location.origin+'/api/wallpaper?id='+state.id;$('el').textContent=location.origin+'/#'+state.id+'.'+state.edit;$('gl').href='/guide.html#'+state.id;
+ $('res').style.display='block';$('wl').textContent=location.origin+'/wallpaper.png?id='+state.id;$('el').textContent=location.origin+'/#'+state.id+'.'+state.edit;$('gl').href='/guide.html#'+state.id;
  if(silent){prev();return}
  $('pv').src='/api/wallpaper?id='+state.id+'&t='+Date.now();$('res').scrollIntoView({behavior:'smooth'});}
 

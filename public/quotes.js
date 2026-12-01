@@ -31,8 +31,19 @@ function dailyUI(){var P=window.PHONES||{},sel=$('#dp'),h='';
  ord.forEach(function(g){if(!G[g])return;h+='<optgroup label="'+esc(g==='iPhone'?'Apple (iPhone)':g)+'">'+G[g].map(function(p){return '<option value="'+p[1]+'x'+p[2]+'"'+(g==='iPhone'&&p[0]==='15'?' selected':'')+'>'+esc(g==='iPhone'?'iPhone '+p[0]:p[0])+'</option>'}).join('')+'</optgroup>'});
  sel.innerHTML=h;
  $('#dc').innerHTML=CATS.map(function(c){return '<option value="'+c[0]+'">'+(c[0]==='all'?'All quotes':c[1])+'</option>'}).join('');
- function up(){var a=[];if($('#dp').value!=='1080x2400')a.push('phone='+$('#dp').value);if($('#ds').value!=='mono')a.push('style='+$('#ds').value);if($('#dc').value!=='all')a.push('cat='+$('#dc').value);if($('#dl').value)a.push('left='+$('#dl').value);var u=location.origin+'/quote-wallpaper.png'+(a.length?'?'+a.join('&'):'');$('#du').textContent=u;$('#di').src=u}
- ['#dp','#ds','#dc','#dl'].forEach(function(s){$(s).onchange=up});up();
+ function ls(k){try{return localStorage.getItem(k)||''}catch(e){return ''}}
+ function vb(){try{var S=JSON.parse(ls('sw-vision-v1')),hz=S.horizon||'year',bd=S.boards&&S.boards[hz];if(!bd||!bd.tiles||!bd.tiles.length)return '';var o={p:S.palette,h:hz,l:S.layout,ti:bd.title||'',t:bd.tiles.slice(0,6).map(function(t){return [t.text,t.tone]}),d:S.daily===false?0:1};return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}catch(e){return ''}}
+ var sid=ls('sw').split('.')[0];if(sid)$('#dd').value=sid;
+ function up(){var m=$('#dm').value,a=[],id=$('#dd').value.trim(),v=vb(),note='';
+  $('#idrow').hidden=!(m==='streak'||m==='rotate');
+  if(m==='streak'){if(id)a.push('id='+encodeURIComponent(id));else note='Add your streak id to build this link.'}
+  else{a.push('mode='+m);if(m==='rotate'&&id)a.push('id='+encodeURIComponent(id));if((m==='vision'||m==='rotate')&&v)a.push('vb='+v);
+   if(m==='vision'&&!v)note='No vision board saved on this device yet. Make one on the Vision board page first.';}
+  if($('#dp').value!=='1080x2400')a.push('phone='+$('#dp').value);
+  if(m==='quotes'||m==='rotate'){if($('#ds').value!=='mono')a.push('style='+$('#ds').value);if($('#dc').value!=='all')a.push('cat='+$('#dc').value);if($('#dl').value)a.push('left='+$('#dl').value)}
+  $('#dnote').textContent=note||(m==='rotate'?'Rotates through the modes this link has data for.':'');
+  var u=location.origin+'/wallpaper.png'+(a.length?'?'+a.join('&'):'');$('#du').textContent=u;if(note&&m!=='rotate')$('#di').removeAttribute('src');else $('#di').src=u}
+ ['#dm','#dp','#ds','#dc','#dl'].forEach(function(s){$(s).onchange=up});$('#dd').oninput=up;up();
  $('#dcp').onclick=function(){var b=this;navigator.clipboard.writeText($('#du').textContent).then(function(){b.textContent='COPIED';setTimeout(function(){b.textContent='COPY'},1400)}).catch(function(){})}}
 function init(){fetch('/quotes-core.json').then(function(r){return r.json()}).then(function(j){core=j;
  
