@@ -1,3 +1,3 @@
-// GET -> {garmin: bool}: whether this server has a Garmin Personal API key set (self-host only). Never returns the key.
-const {json}=require('../lib/util');const garmin=require('../lib/garmin');
-module.exports=async(req,res)=>json(res,200,{garmin:garmin.have()});
+// GET -> {garmin: bool}: Garmin is per user now (each person pastes their own Personal API key), so it is always available.
+const {json}=require('../lib/util');
+module.exports=async(req,res)=>json(res,200,{garmin:true});
