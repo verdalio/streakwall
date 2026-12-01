@@ -41,8 +41,8 @@ h3{font:800 34px/1 'Inter';text-transform:uppercase;margin:0 0 20px}
 <header><a href="/">&larr; STREAKWALL</a><span>SETUP GUIDE</span></header>
 <main>
 <h1>Setup<i>Three parts. About ten minutes. Once.</i></h1><p class="nopr" style="margin:8px 0 0;font-size:13px"><a href="/streakwall-guide.pdf" style="color:#8a8a8a">Prefer a PDF? Open the PDF version</a></p>
-<p class="sub">Make your link, put it on your phone, and your lock screen updates itself every morning. Connecting Strava or WHOOP is optional and can wait.</p>
-<nav aria-label="Sections"><a href="#link">0 &nbsp; Your link</a><a href="#phone">1 &nbsp; iPhone</a><a href="#android">1b &nbsp; Android</a><a href="#t75">75 Hard</a><a href="#strava">2a &nbsp; Strava</a><a href="#whoop">2b &nbsp; WHOOP</a><a href="#watch">2c &nbsp; Garmin &amp; COROS</a><a href="#oura">2d &nbsp; Oura</a><a href="#wx">Weather</a><a href="#help">Fixes</a></nav>
+<p class="sub">Make your link, put it on your phone, and your lock screen updates itself every morning. Connecting Strava, WHOOP, Garmin or COROS is optional and can wait.</p>
+<nav aria-label="Sections"><a href="#link">0 &nbsp; Your link</a><a href="#phone">1 &nbsp; iPhone</a><a href="#android">1b &nbsp; Android</a><a href="#t75">75 Hard</a><a href="#strava">2a &nbsp; Strava</a><a href="#whoop">2b &nbsp; WHOOP</a><a href="#watch">2c &nbsp; Garmin</a><a href="#coros">2d &nbsp; COROS</a><a href="#oura">2e &nbsp; Oura</a><a href="#wx">Weather</a><a href="#help">Fixes</a></nav>
 
 <div class="gl"><div><b>1</b><span>Make your link</span><i>Pick a size, build your wallpaper, save.</i></div><div><b>2</b><span>Set it once</span><i>iPhone: a Shortcut. Android: MacroDroid.</i></div><div><b>3</b><span>Forget it</span><i>It refreshes by itself every day.</i></div></div>
 <p class="h2l" id="link">PART 0</p><h2 class="h2t">Get your link</h2>
@@ -68,17 +68,22 @@ h3{font:800 34px/1 'Inter';text-transform:uppercase;margin:0 0 20px}
 <p class="sub">Lets your run goal, weekly plan and distance cards use your real kilometres: run, walk and hike, rides (not e-bikes) and swims. You make your own Strava app, so nothing is shared with anyone. Strava's documentation says a Strava subscription is required to create an API app.</p>
 <div id="p2"></div>
 <p class="tip">Ride and swim cards use the same Strava connection. Pick Ride or Swim on a distance card. Strength, stretching, sleep and brick sessions are not tracked: you tick them yourself as daily rules. The quote card shows a different sourced quote, with the speaker named, each time your wallpaper refreshes. Pick a tone and a sport on the card. If a wallpaper has more cards than fit, the editor lists the cards that will not show.</p>
-<p class="tip">Every integration (Strava, WHOOP, Oura, weather, sun times, race calendar) is off until you switch it on in step 03 of the setup page. Switch it off to pause it, or disconnect to remove your keys.</p>
+<p class="tip">Every integration (Strava, WHOOP, Garmin, COROS, Oura, weather, sun times, race calendar) is off until you switch it on in step 03 of the setup page. Switch it off to pause it, or disconnect to remove your keys.</p>
 
 <p class="h2l" id="whoop">PART 2B</p><h2 class="h2t">Connect WHOOP</h2>
 <p class="sub">Shows recovery, sleep and strain on the wallpaper.</p>
 <div id="p3"></div>
 
-<p class="h2l" id="watch">PART 2C</p><h2 class="h2t">Garmin or COROS</h2>
-<div class="step"><div class="n">1</div><div><p>Open the <b>Garmin Connect</b> or <b>COROS</b> app on your phone and find its <b>Strava</b> connection in Settings. Link it, so every activity is copied to Strava.</p><p>Then follow Part 2A. Your distance, runs and weekly mileage come through Strava. Sleep and body battery from Garmin or COROS do not go through Strava, and a direct connection for them is planned.</p></div>
-<div class="scr"><div class="bar"><span>&lsaquo; Settings</span><em>Connections</em><span></span></div><div class="grp"><div class="rw"><span>Strava</span><span class="v" style="color:var(--g)">Connected</span></div><div class="rw"><span>Apple Health</span><span class="v">Off</span></div></div></div></div>
+<p class="h2l" id="watch">PART 2C</p><h2 class="h2t">Connect Garmin (your own key)</h2>
+<p class="sub">Shows Body Battery, last night's sleep score and steps. Garmin gives each person a personal API key for their own data, so you make yours and paste it in. No app to create. Not tested yet against a real Garmin account.</p>
+<div id="p7"></div>
+<div class="tip">Distance, runs and weekly mileage still come through Strava. In the Garmin Connect app, open Settings, find the Strava connection and link it, then follow Part 2A. If WHOOP or COROS is also switched on, their recovery numbers are shown instead of Body Battery.</div>
 
-<p class="h2l" id="oura">PART 2D</p><h2 class="h2t">Connect Oura (sleep)</h2>
+<p class="h2l" id="coros">PART 2D</p><h2 class="h2t">Connect COROS</h2>
+<p class="sub">Shows recovery level and last night's sleep score. There are no keys to paste, you just sign in to COROS.</p>
+<div id="p8"></div>
+
+<p class="h2l" id="oura">PART 2E</p><h2 class="h2t">Connect Oura (sleep)</h2>
 <p class="sub">Shows last night's sleep time and sleep score. You need an Oura ring. You make your own Oura app, same as Strava and WHOOP.</p>
 <div id="p6"></div>
 <div class="tip">Fitbit is not offered. Google turned off the old Fitbit Web API on 2 November 2026 and its replacement needs a Google review for restricted data, which a personal wallpaper app cannot get.</div>
@@ -160,6 +165,15 @@ S(3,'<p>Copy the <b>Client ID</b> and <b>Client Secret</b>.</p>',web('Streakwall
 S(4,'<p>In step 03 <b>Integrations</b> on the <a href="/" style="color:var(--g)">setup page</a>, switch <b>Oura</b> on, paste both, tap <b>Save and connect Oura</b> and <b>Allow</b>, then tap <b>+ Sleep card</b>.</p><div class="tip">An Oura app can serve up to 10 people before Oura asks for approval, which is plenty for you. Data refreshes about once an hour.</div>',web('Oura','<div class="in">Streakwall wants to read your daily sleep</div><div class="in h">Allow</div>'))
 ].join('');
 
+$('p7').innerHTML=[
+S(1,'<p>Sign in at <b>connect.garmin.com</b> in a browser. Open <b>Settings</b>, then <b>Personal API Key</b>, and tap <b>Create Key</b>.</p>',web('Garmin Connect','<div class="in">Settings</div><div class="in h">Personal API Key &nbsp; Create Key</div>')),
+S(2,'<p>Pick how long the key lasts, from 30 days to a year. Garmin shows the key <b>once</b>, so copy it now. When it expires, make a new one.</p>',web('Create Personal API Key','<div class="in">Key expires in &nbsp; 1 year</div><div class="in h">xxxxxxxx-xxxx-xxxx</div>')),
+S(3,'<p>Open step 03 <b>Integrations</b> on the <a href="/" style="color:var(--g)">setup page</a>, switch <b>Garmin</b> on, paste the key and tap <b>Save and connect Garmin</b>. Streakwall checks it with Garmin straight away.</p><div class="tip">The key is stored encrypted, for your wallpaper only, and used only to read your own data. Disconnect deletes it. Data is refreshed about once an hour.</div>',web('Streakwall','<div class="in h">Personal API key &nbsp; &bull;&bull;&bull;&bull;&bull;&bull;</div><div class="in">Save and connect Garmin</div>'))
+].join('');
+$('p8').innerHTML=[
+S(1,'<p>Open step 03 <b>Integrations</b> on the <a href="/" style="color:var(--g)">setup page</a>, switch <b>COROS</b> on and tap <b>Connect COROS</b>.</p>',web('Streakwall','<div class="in">COROS</div><div class="in h">Connect COROS</div>')),
+S(2,'<p>Sign in to COROS and allow read access. You come back to the setup page and it says connected. Data is refreshed about once an hour. If WHOOP is also on, WHOOP\'s numbers are shown instead.</p>',web('COROS','<div class="in">Allow Streakwall to read</div><div class="in h">Recovery &nbsp; Sleep</div>'))
+].join('');
 // fill placeholders with this site
 for(const [k,v] of [['c2',location.host],['c3',location.origin+'/api/callback'],['co2',location.origin+'/api/callback']])$(k).textContent=v;
 if(id){$('c5').textContent=location.origin+'/api/wallpaper?id='+id;$('wl2').textContent=location.origin+'/api/wallpaper?id='+id;['ca3','ca4'].forEach(k=>$(k).textContent=location.origin+'/api/wallpaper?id='+id)}
