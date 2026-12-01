@@ -138,6 +138,10 @@
  ],
  "rewrites": [
   {
+   "source": "/quote-wallpaper.png",
+   "destination": "/api/quote-wallpaper"
+  },
+  {
    "source": "/athlete",
    "destination": "/athletes.html"
   },

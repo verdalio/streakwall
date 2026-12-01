@@ -12,33 +12,34 @@ function daily(c){var pool=c==='all'?core:core.filter(function(q){return q.c===c
 function link(q){return q.s?' <a href="'+esc(q.s)+'" target="_blank" rel="noopener">source</a>':''}
 function row(q,i,b){var st=q.story?'<div class="story" hidden>'+esc(q.story)+' <a href="'+esc(q.ss)+'" target="_blank" rel="noopener">Wikipedia</a></div>':'';
  return '<li class="q" data-i="'+i+'" data-b="'+(b?1:0)+'"><div class="t">'+esc(q.t)+'</div><div class="m"><span>'+esc(q.a)+(b?'':link(q))+'</span><span class="act">'+(q.story?'<button data-a="story">THE STORY</button>':'')+'</span></div>'+st+'</li>'}
-function results(){var n=norm(term.trim()),out=[],list,b=mode==='e';
- if(!b){list=core;for(var i=0;i<list.length;i++){var q=list[i];if((cat==='all'||q.c===cat)&&(!n||norm(q.t+' '+q.a).indexOf(n)>-1))out.push([q,i,0])}}
- else if(bulk){var A=bulk.a.map(norm),Q=bulk.q;for(var j=0;j<Q.length;j++){var r=Q[j];if(!n||A[r[0]].indexOf(n)>-1||norm(r[1]).indexOf(n)>-1)out.push([{t:r[1],a:bulk.a[r[0]]},j,1])}}
- return out}
+var AN=null,loading=false;
+function loadBulk(){if(bulk||loading)return;loading=true;fetch('/quotes-bulk.json').then(function(r){return r.json()}).then(function(k){bulk=k;AN=k.a.map(norm);render()}).catch(function(){loading=false})}
+function results(){var n=norm(term.trim()),out=[],i,q;
+ for(i=0;i<core.length;i++){q=core[i];if((cat==='all'||q.c===cat)&&(!n||norm(q.t+' '+q.a).indexOf(n)>-1))out.push([q,i,0])}
+ var more=false;
+ if(bulk&&cat==='all'){var Q=bulk.q,lim=shown+1;for(var j=0;j<Q.length&&out.length<lim+core.length;j++){var r=Q[j];if(!n||AN[r[0]].indexOf(n)>-1||norm(r[1]).indexOf(n)>-1)out.push([{t:r[1],a:bulk.a[r[0]]},j,1])}more=j<Q.length}
+ out.more=more;return out}
 var An;function render(){
- var r=results();$('#cnt').textContent=r.length.toLocaleString()+(r.length===1?' quote':' quotes');
- $('#list').innerHTML=r.length?r.slice(0,shown).map(function(x){return row(x[0],x[1],x[2])}).join(''):'<div class="empty">'+(mode==='e'&&!bulk?'Loading…':'Nothing matches.')+'</div>';
- $('#more').hidden=r.length<=shown}
-function chips(){$('#chips').hidden=mode==='e';$('#chips').innerHTML=CATS.map(function(c){return '<button class="chip" role="tab" data-k="'+c[0]+'" aria-selected="'+(c[0]===cat)+'">'+c[1]+'</button>'}).join('')}
-function setMode(m){mode=m;shown=PAGE;$('#tv').setAttribute('aria-selected',m==='v');$('#te').setAttribute('aria-selected',m==='e');$('#nv').hidden=m==='e';$('#ne').hidden=m!=='e';chips();
- if(m==='e'&&!bulk){$('#cnt').textContent='Loading the big collection…';fetch('/quotes-bulk.json').then(function(r){return r.json()}).then(function(j){bulk=j;$('#ten').textContent=j.q.length.toLocaleString()+' quotes, not checked';render()}).catch(function(){$('#cnt').textContent='Could not load. Try again.'})}else render()}
+ var r=results();$('#cnt').textContent=r.length?(r.more?'Showing '+Math.min(shown,r.length).toLocaleString()+' of many':r.length.toLocaleString()+(r.length===1?' quote':' quotes')):'';
+ $('#list').innerHTML=r.length?r.slice(0,shown).map(function(x){return row(x[0],x[1],x[2])}).join(''):'<div class="empty">'+(loading&&!bulk?'Searching…':'Nothing matches.')+'</div>';
+ $('#more').hidden=!(r.length>shown||r.more)}
+function chips(){$('#chips').innerHTML=CATS.map(function(c){return '<button class="chip" role="tab" data-k="'+c[0]+'" aria-selected="'+(c[0]===cat)+'">'+c[1]+'</button>'}).join('')}
 /* daily link */
 function dailyUI(){var P=window.PHONES||{},sel=$('#dp'),h='';
- Object.keys(P).forEach(function(g){h+='<optgroup label="'+esc(g)+'">'+P[g].map(function(p){return '<option value="'+p[1]+'x'+p[2]+'"'+(g==='iPhone'&&p[0]==='15'?' selected':'')+'>'+esc(g==='iPhone'?'iPhone '+p[0]:p[0])+'</option>'}).join('')+'</optgroup>'});
- sel.innerHTML=h||'<option value="1179x2556">iPhone 15</option>';
- $('#dc').innerHTML=CATS.map(function(c){return '<option value="'+c[0]+'">'+(c[0]==='all'?'All verified quotes':c[1])+'</option>'}).join('');
- function up(){var u=location.origin+'/api/quote?phone='+$('#dp').value+'&style='+$('#ds').value+'&cat='+$('#dc').value;$('#du').textContent=u;$('#di').src=u}
+ Object.keys(P).forEach(function(g){h+='<optgroup label="'+esc(g)+'">'+P[g].map(function(p){return '<option value="'+p[1]+'x'+p[2]+'"'+''+'>'+esc(g==='iPhone'?'iPhone '+p[0]:p[0])+'</option>'}).join('')+'</optgroup>'});
+ sel.innerHTML='<option value="1080x2400" selected>CMF Phone 1</option>'+h;
+ $('#dc').innerHTML=CATS.map(function(c){return '<option value="'+c[0]+'">'+(c[0]==='all'?'All quotes':c[1])+'</option>'}).join('');
+ function up(){var a=[];if($('#dp').value!=='1080x2400')a.push('phone='+$('#dp').value);if($('#ds').value!=='mono')a.push('style='+$('#ds').value);if($('#dc').value!=='all')a.push('cat='+$('#dc').value);var u=location.origin+'/quote-wallpaper.png'+(a.length?'?'+a.join('&'):'');$('#du').textContent=u;$('#di').src=u}
  ['#dp','#ds','#dc'].forEach(function(s){$(s).onchange=up});up();
  $('#dcp').onclick=function(){var b=this;navigator.clipboard.writeText($('#du').textContent).then(function(){b.textContent='COPIED';setTimeout(function(){b.textContent='COPY'},1400)}).catch(function(){})}}
 function init(){fetch('/quotes-core.json').then(function(r){return r.json()}).then(function(j){core=j;
- $('#tvn').textContent=core.length+' quotes, sourced';$('#ten').textContent='a big open collection';
+ 
  var d=daily('all');$('#qt').textContent=d.t;$('#qb').textContent=d.a;
  chips();render();dailyUI();
  $('#chips').onclick=function(e){var b=e.target.closest('.chip');if(!b)return;cat=b.dataset.k;shown=PAGE;chips();render()};
- $('#q').oninput=function(e){term=e.target.value;shown=PAGE;render()};
- $('#tv').onclick=function(){setMode('v')};$('#te').onclick=function(){setMode('e')};
- $('#more').onclick=function(){shown+=PAGE*2;render()};
+ $('#q').oninput=function(e){term=e.target.value;shown=PAGE;if(term)loadBulk();render()};$('#q').onfocus=loadBulk;
+ 
+ $('#more').onclick=function(){shown+=PAGE*2;loadBulk();render()};
  $('#list').onclick=function(e){var b=e.target.closest('button'),li=e.target.closest('li.q');if(!li)return;var i=+li.dataset.i,bq=li.dataset.b==='1',q=bq?{t:bulk.q[i][1],a:bulk.a[bulk.q[i][0]]}:core[i];
   if(b&&b.dataset.a==='story'){var s=li.querySelector('.story');s.hidden=!s.hidden;return}
   };
