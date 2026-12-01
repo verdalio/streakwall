@@ -1,0 +1,97 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preload" href="/fonts/Inter.ttf" as="font" type="font/ttf" crossorigin><title>Vision board: free lock screen wallpaper maker | Streakwall</title><meta name="description" content="Make a minimal vision board for the month, quarter, six months or year. Download it as a lock screen wallpaper or a shareable image. Free, no account, saved only on your device."><link rel="canonical" href="https://streakwall.vercel.app/vision"><meta name="robots" content="index,follow"><meta property="og:type" content="website"><meta property="og:site_name" content="Streakwall"><meta property="og:title" content="Vision board: free lock screen wallpaper maker | Streakwall"><meta property="og:description" content="Make a minimal vision board for the month, quarter, six months or year. Download it as a lock screen wallpaper or a shareable image. Free, no account, saved only on your device."><meta property="og:url" content="https://streakwall.vercel.app/vision"><meta property="og:image" content="https://streakwall.vercel.app/og.png"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:'Inter';font-weight:200 800;font-display:swap;src:url(/fonts/Inter.ttf) format('truetype')}
+:root{--g:#9dc783;--r:#ff4326;--m:#8f8b84;--l:#262626;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:#0a0a0a;color:#f1efeb;font:15px/1.6 'Inter',sans-serif}
+header{max-width:1040px;margin:0 auto;padding:28px 24px 0;display:flex;justify-content:space-between;color:var(--m);font-size:12px;letter-spacing:.2em}
+main{max-width:1040px;margin:0 auto;padding:24px;display:grid;grid-template-columns:1fr 330px;gap:56px}
+@media(max-width:860px){main{grid-template-columns:1fr}.ph{order:-1;max-width:260px;margin:0 auto}}
+h1{font:800 clamp(52px,10vw,104px)/.95 'Inter';margin:24px 0 8px;text-transform:uppercase}h1 i{font:300 .5em 'Inter';display:block;color:var(--g);text-transform:none;margin-top:10px}
+.sub{color:var(--m);max-width:460px;margin:0 0 36px}
+h2{font:600 12px 'Inter';letter-spacing:.2em;color:var(--m);margin:40px 0 12px;border-top:1px solid var(--l);padding-top:16px}
+label{display:block;color:var(--m);font-size:12px;letter-spacing:.12em;margin:14px 0 5px}
+input,select,button{font:inherit;color:#f1efeb}input,select{width:100%;background:#0f0f0f;border:1px solid var(--l);padding:11px;border-radius:0}
+input:focus,select:focus{outline:none;border-color:var(--g)}
+.row{align-items:end;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btn{background:var(--g);color:#0a0a0a;border:0;padding:14px 22px;cursor:pointer;font-weight:700;letter-spacing:.08em;margin-top:22px}.btn.ghost{background:none;color:#f1efeb;border:1px solid var(--l)}.btn.sm{padding:8px 12px;margin:0;font-size:13px}
+.card{border:1px solid var(--l);background:#0f0f0f;padding:16px;margin:10px 0}.card .top{display:flex;justify-content:space-between;color:var(--g);font-size:12px;letter-spacing:.15em;margin-bottom:6px}
+.x{background:none;border:0;color:var(--m);cursor:pointer;min-height:32px;min-width:32px;padding:4px 6px}
+.item{display:grid;grid-template-columns:24px 1fr 150px 32px;gap:8px;margin:6px 0;align-items:center}.item input[type=checkbox]{width:22px;height:22px;accent-color:var(--g)}
+.ph img{width:100%;border:1px solid #222;border-radius:30px;display:block;position:sticky;top:20px}
+.note{color:var(--m);font-size:13px;border-left:2px solid var(--r);padding-left:12px;margin:14px 0}
+details{border:1px solid var(--l);margin:10px 0;padding:0 16px}summary{cursor:pointer;padding:14px 0;color:#f1efeb}
+ol.st{list-style:none;counter-reset:s;padding:0;margin:0 0 16px}ol.st li{counter-increment:s;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid #1a1a1a}ol.st li:before{content:counter(s);font:400 22px 'Inter';color:var(--g)}
+.mock{margin-top:8px;border:1px solid var(--l);background:#080808;padding:10px 12px;font-size:12px;color:var(--m)}.mock b{color:#f1efeb;font-weight:400;border:1px solid #333;padding:2px 6px}.mock .hl{color:var(--g)}
+.copy{display:flex;gap:8px;margin:8px 0}.copy code{flex:1;overflow:auto;background:#0f0f0f;border:1px solid var(--l);padding:10px;color:var(--g);white-space:nowrap;font-size:13px}
+#res{display:none}.link{word-break:break-all;color:var(--g)}
+.stat{font-size:13px;color:var(--m)}.stat b{color:var(--g)}
+.ig{border:1px solid var(--l);background:#0f0f0f;margin:10px 0;padding:14px 16px}.ig.on{border-color:#2f4a26}
+.igh{display:flex;justify-content:space-between;align-items:center;gap:12px}.igh b{display:block;font-weight:400}.igh span{display:block;color:var(--m);font-size:13px;line-height:1.4;margin-top:2px}
+.sw{position:relative;flex:none;width:52px;height:30px;margin:0;cursor:pointer}.sw input{position:absolute;inset:-7px -4px;opacity:0;width:auto;height:auto;min-height:0;margin:0;cursor:pointer}.sw i{position:absolute;inset:0;border:1px solid #444;border-radius:30px;background:#161616;transition:.15s}.sw i:after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:var(--m);transition:.15s}.sw input:checked+i{background:var(--g);border-color:var(--g)}.sw input:checked+i:after{left:25px;background:#0a0a0a}.sw input:focus-visible+i{outline:2px solid var(--g);outline-offset:2px}
+.igb{display:none;margin-top:12px;border-top:1px solid var(--l);padding-top:10px}.ig.on .igb{display:block}.ig details{margin:8px 0}
+.ibtns,.adds{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.ibtns .btn,.adds .btn{margin:0}.tag{color:var(--r);font-size:11px;letter-spacing:.1em;margin-left:8px}
+@media(max-width:560px){header{flex-direction:column;gap:4px;padding-top:20px}.ph{max-width:170px!important}h1{margin-top:8px}body{font-size:16px}input,select{font-size:16px}.item{grid-template-columns:24px 1fr 24px}.item input[type=date]{grid-column:2/3}.btn.sm{padding:11px 12px}.copy code{font-size:12px}}
+.stp{cursor:pointer;display:flex;justify-content:space-between;margin:18px 0 0}.stp:after{content:attr(data-sum) "  +";color:var(--g)}.stp.open:after{content:"–"}.stp+div{padding-top:6px}
+.sub{font-size:14px}
+
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+header{align-items:center}header nav{display:flex;gap:20px}header a{color:var(--m);text-decoration:none;letter-spacing:.14em}header a:hover{color:#f1efeb}
+.hero{max-width:1040px;margin:0 auto;padding:28px 24px 8px;display:grid;grid-template-columns:1fr 300px;gap:56px;align-items:center}
+.kick{margin:0;color:var(--g);font-size:12px;letter-spacing:.2em}
+.hero h1{margin:18px 0 6px}
+.lead{max-width:440px;color:#bdbab3;margin:18px 0 26px}
+.cta{display:flex;align-items:center;gap:22px;flex-wrap:wrap}.btn.big{display:inline-block;text-decoration:none;font-size:17px;padding:18px 34px;margin:0}.alt{color:var(--m);font-size:13px}.alt:hover{color:#f1efeb}
+.how{list-style:none;padding:0;margin:34px 0 0;display:flex;gap:22px;flex-wrap:wrap;color:var(--m);font-size:13px}.how b{font:800 20px 'Inter';color:var(--g);margin-right:6px}
+.hp{margin:0}.hp img{display:block;width:100%;height:auto;border:1px solid #222;border-radius:30px}.hp figcaption{color:var(--m);font-size:12px;text-align:center;margin-top:10px}
+#build{scroll-margin-top:10px;border-top:1px solid var(--l);margin-top:40px;padding-top:36px}
+main h1{display:none}
+#guide{accent-color:var(--g)}#msg.err,#pverr{color:var(--r)}#msg:empty,#pverr:empty{display:none}.btn:disabled{opacity:.6;cursor:wait}
+.pvj{display:none}@media(max-width:860px){.pvj.on{display:block;position:fixed;right:16px;bottom:16px;z-index:5;background:#0a0a0a;color:var(--g);border:1px solid var(--g);padding:0 16px;min-height:44px;font:700 13px 'Inter',sans-serif;letter-spacing:.12em;cursor:pointer}}#build>div>h2:first-child{border-top:0;padding-top:0;margin-top:0}
+:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+.btn{transition:opacity .15s}.btn:hover{opacity:.88}
+h2{border-top:1px solid var(--l)}
+#faq{max-width:1040px;margin:56px auto 0;padding:0 24px}#faq h2{margin-top:0}
+#faq details{border:0;border-bottom:1px solid var(--l);padding:0;margin:0}#faq summary{padding:16px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}#faq summary::-webkit-details-marker{display:none}#faq summary:after{content:"+";color:var(--g)}#faq details[open] summary:after{content:"–"}#faq p{margin:0 0 16px;color:#bdbab3;max-width:680px;font-size:14px}
+.priv{max-width:1040px;margin:40px auto 0;padding:0 24px}.priv p{border-left:2px solid var(--g);padding-left:14px;margin:0;font-size:14px;color:#bdbab3;max-width:680px}
+footer{max-width:1040px;margin:48px auto 0;padding:24px 24px 56px;color:var(--m);font-size:12px;border-top:1px solid var(--l);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}footer a{color:var(--m)}footer a.by{text-decoration:none}footer a.by:hover{text-decoration:underline}
+@media(max-width:860px){.hero{grid-template-columns:1fr;gap:30px;padding-top:20px}.hp{max-width:230px;margin:0 auto}.ph{order:0!important}main{padding-top:0}}
+@media(max-width:560px){.how{display:none}.hp{max-width:190px}.lead{margin:14px 0 20px}.hero h1{font-size:76px}.btn.big{width:100%;text-align:center}.cta{gap:14px}header{flex-direction:row!important}}
+
+@media(max-width:700px){html,body{overflow-x:hidden}header{padding:20px 16px 0;gap:12px;flex-wrap:wrap;font-size:11px;letter-spacing:.14em}main{padding:16px;gap:28px}main>*{min-width:0}input,select,textarea{font-size:16px;min-height:46px}.btn{min-height:48px}.btn.sm{min-height:44px;padding:10px 14px}.x{min-width:44px;min-height:44px}.item{grid-template-columns:28px minmax(0,1fr) 44px}.item>:nth-child(1){grid-area:1/1}.item>:nth-child(2){grid-area:1/2}.item>:nth-child(3){grid-area:2/2}.item>:nth-child(4){grid-area:1/3}.item input[type=checkbox]{width:22px;height:22px}.row{grid-template-columns:1fr}.copy code{min-width:0}.link{overflow-wrap:anywhere}.sub a{padding:8px 0;display:inline-block}label{font-size:12px}details{padding:0 12px}summary{padding:16px 0}.note{font-size:14px}.mock{overflow-wrap:anywhere}ol.st li>div{min-width:0}#tpls .btn,#tpls button{min-height:44px}header nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 8px}footer a{display:inline-block;padding:12px 0}.gtog{min-height:44px}}
+@media(max-width:560px){.hero>*,.ht{min-width:0}.hero h1{font-size:min(76px,12vw);white-space:nowrap}.hero h1 i{white-space:normal;font-size:.46em}header nav a{padding:12px 6px;display:inline-block}header nav{gap:10px}.alt{padding:12px 0;display:inline-block;font-size:14px}.kick{font-size:12px}}
+
+.ph{align-self:start;position:sticky;top:20px}.ph img{position:static;width:auto;max-width:100%;height:auto;aspect-ratio:1179/2556;max-height:calc(100vh - 110px);margin:0 auto;background:#0f0f0f}.hp img{background:#0f0f0f;aspect-ratio:720/1561}
+@media(max-width:860px){.ph{position:static}.ph img{max-height:none;width:100%}}
+@media(max-width:560px){.ph{max-width:230px!important}.hp{max-width:250px}.how{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:22px;font-size:12px;line-height:1.35}.how li{display:block}.how b{display:block;margin:0 0 2px}}
+
+</style></head><body>
+<header><a href="/" style="letter-spacing:.2em">STREAKWALL</a><nav><a href="/guide.html">Guide</a><a href="/athletes">Athletes</a><a href="/vision" aria-current="page" style="color:#f1efeb">Vision board</a></nav></header>
+<section id="vision" style="margin-top:28px"><style>
+@font-face{font-family:'Instrument Serif';font-weight:400;font-display:swap;src:url(/fonts/InstrumentSerif.ttf) format('truetype')}
+@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/InstrumentSerif-Italic.ttf) format('truetype')}
+@font-face{font-family:'Fraunces';font-weight:500;font-display:swap;src:url(/fonts/Fraunces.ttf) format('truetype')}
+@font-face{font-family:'Newsreader';font-weight:400;font-display:swap;src:url(/fonts/Newsreader.ttf) format('truetype')}
+#vision{max-width:1040px;margin:56px auto 0;padding:0 24px}#vision h2{margin-top:0}#vision .vbg{display:grid;grid-template-columns:1fr 300px;gap:40px;align-items:start}
+#vision .vbt{display:grid;grid-template-columns:minmax(0,1fr) 78px 44px;gap:8px;margin:6px 0;align-items:center}
+#vision .vbh[aria-pressed=true]{background:var(--g);color:#0a0a0a;border-color:var(--g)}#vision canvas{width:100%;height:auto;display:block;border:1px solid #222;border-radius:14px;aspect-ratio:4/5}
+@media(max-width:860px){#vision .vbg{grid-template-columns:1fr}#vision .vbp{order:-1;max-width:300px;margin:0 auto}}
+@media(max-width:560px){#vision{padding:0 16px}#vision .vbt{grid-template-columns:minmax(0,1fr) 78px 44px}}
+</style><h2>VISION BOARD</h2>
+<p class="sub">Up to six tiles for the month, quarter, six months or year ahead. A fresh prompt tile and the days left appear every day. Download it as a lock screen wallpaper or a 1080x1350 image to share. It is drawn in your browser and saved only on this device.</p>
+<div class="vbg"><div>
+<label>TIME HORIZON</label><div class="adds" style="margin:0 0 4px"><button class="btn ghost sm vbh" id="vb-h-month" type="button">Month</button><button class="btn ghost sm vbh" id="vb-h-quarter" type="button">Quarter</button><button class="btn ghost sm vbh" id="vb-h-half" type="button">6 months</button><button class="btn ghost sm vbh" id="vb-h-year" type="button">Year</button></div>
+<label for="vb-title">BOARD TITLE</label><input id="vb-title" maxlength="28">
+<label for="vb-theme">PROMPTS</label><div class="row"><select id="vb-theme"></select><button class="btn ghost sm" id="vb-theme-go" type="button" style="min-height:46px">Add a prompt</button></div>
+<div class="adds"><button class="btn ghost sm" id="vb-blank" type="button">+ Write my own</button><button class="btn ghost sm" id="vb-clear" type="button">Clear</button></div>
+<label class="gtog" style="display:flex;gap:10px;align-items:center;margin-top:14px"><input id="vb-daily" type="checkbox" style="width:22px;min-height:0;height:22px;accent-color:var(--g)"> A new prompt tile every day</label><p class="stat" id="vb-today" style="margin:6px 0 0"></p><button class="btn ghost sm" id="vb-keep" type="button" style="margin-top:8px">Keep today's prompt</button>
+<p class="stat" id="vb-count" style="margin-top:10px"></p><div id="vb-tiles"></div><p class="stat" id="vb-msg" role="status" aria-live="polite"></p>
+<label>STYLE</label><div class="adds" style="margin:0 0 4px"><button class="btn ghost sm vbh" id="vb-p-mono" type="button">Mono</button><button class="btn ghost sm vbh" id="vb-p-earth" type="button">Earth</button><button class="btn ghost sm vbh" id="vb-p-mist" type="button">Mist</button></div>
+<label for="vb-lay">LAYOUT</label><select id="vb-lay"></select>
+<label for="vb-phone">WALLPAPER SIZE</label><select id="vb-phone"></select>
+<div class="ibtns"><button class="btn sm" id="vb-wall" type="button">Download wallpaper</button><button class="btn ghost sm" id="vb-png" type="button">Share image (1080x1350)</button></div>
+</div><div class="vbp"><canvas id="vb-cv" width="540" height="675" aria-label="Vision board preview"></canvas></div></div></section>
+
+<footer><span>Streakwall · free, no ads · built by <a href="https://aakashkamdi.com" rel="noopener" class="by">Aakash Kamdi</a></span><span><a href="/">Make a goal wallpaper</a> · <a href="/guide.html">Setup guide</a></span></footer>
+<script src="/phones.js"></script>
+<script src="/vision.js"></script>
+</body></html>

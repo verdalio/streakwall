@@ -144,6 +144,10 @@
   {
    "source": "/athletes",
    "destination": "/athletes.html"
+  },
+  {
+   "source": "/vision",
+   "destination": "/vision.html"
   }
  ]
 }
