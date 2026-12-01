@@ -1,7 +1,7 @@
 {
  "functions": {
   "api/*.js": {
-   "includeFiles": "fonts/**",
+   "includeFiles": "{fonts/**,lib/quotes-core.json}",
    "maxDuration": 30
   }
  },
@@ -148,6 +148,10 @@
   {
    "source": "/vision",
    "destination": "/vision.html"
+  },
+  {
+   "source": "/quotes",
+   "destination": "/quotes.html"
   }
  ]
 }
