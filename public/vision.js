@@ -50,13 +50,14 @@ function draw(cv,W,H,mode){
  cv.width=W;cv.height=H;var x=cv.getContext('2d'),u=W/1080;
  x.fillStyle='#0a0a0a';x.fillRect(0,0,W,H);
  var m=W*0.06,top=m,bot=m,hd='';
- if(mode==='wall'){top=H*0.30;bot=H*0.1}
+ if(mode==='wall'){top=H*930/2556;bot=H*386/2556}
  else{top=m+u*110;bot=m+u*50}
  if(mode!=='wall'){x.fillStyle='#8f8b84';x.font='600 '+22*u+'px Inter,sans-serif';
   if(x.letterSpacing!==undefined)x.letterSpacing=(5*u)+'px';x.fillText('VISION BOARD',m,m+22*u);
   x.fillStyle='#f1efeb';x.font='800 '+58*u+'px Inter,sans-serif';if(x.letterSpacing!==undefined)x.letterSpacing='0px';
   x.fillText((S.title||'').slice(0,28),m,m+88*u)}
  if(x.letterSpacing!==undefined)x.letterSpacing='0px';
+ if(mode==='wall'){x.fillStyle='#f1efeb';x.font='800 '+Math.round(W/1179*50)+'px Inter,sans-serif';x.fillText((S.title||'').toUpperCase().slice(0,28),m,H*860/2556);x.fillStyle='#9dc783';x.fillRect(m,H*884/2556,W/1179*64,W/1179*8)}
  var g=14*u,rs=rects(S.tiles.length,W-m*2,H-top-bot,g,S.layout);
  rs.forEach(function(r,i){tile(x,[r[0]+m,r[1]+top,r[2],r[3]],S.tiles[i],u)});
  if(mode!=='wall'){x.fillStyle='#8f8b84';x.font='400 '+22*u+'px Inter,sans-serif';x.textAlign='right';
