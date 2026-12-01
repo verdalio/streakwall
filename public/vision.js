@@ -42,7 +42,7 @@ function load(){try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
  if(!S||typeof S!=='object')S={};
  if(!S.boards){S.boards={};if(S.tiles)S.boards.year={title:S.title||'',tiles:S.tiles};delete S.tiles;delete S.title}
  HZ.forEach(function(h){var b=S.boards[h[0]];if(!b)b=S.boards[h[0]]={title:'',tiles:[]};b.tiles=(b.tiles||[]).slice(0,MAX);b.tiles.forEach(function(t){if(OLD[t.tone])t.tone=OLD[t.tone]})});
- if(!S.palette||!PAL[S.palette])S.palette='mono';if(!S.horizon)S.horizon='year';if(!S.layout)S.layout='Mosaic';if(S.daily===undefined)S.daily=true}
+ if(!S.palette||!PAL[S.palette])S.palette='blue';if(!S.horizon)S.horizon='year';if(!S.layout)S.layout='Mosaic';if(S.daily===undefined)S.daily=true}
 function B(){return S.boards[S.horizon]}
 function title(){return B().title||period(S.horizon).title}
 function dseed(k){var h=0;for(var i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))>>>0;return h}
@@ -143,6 +143,7 @@ function init(){
  $('vb-lay').onchange=function(){S.layout=this.value;save();prev()};
  $('vb-png').onclick=function(){out(1080,1350,'share','vision-board-'+S.horizon+'.png')};
  $('vb-wall').onclick=function(){var s=phoneSize();out(s[0],s[1],'wall','vision-wallpaper-'+S.horizon+'.png')};
+ $('vb-sample').onclick=function(){var T=['train while they rest','sleep 8 hours like it\'s training','rehab is training','eat like an athlete','one page, one walk, one step daily','2027 ladakh'];B().tiles=T.slice(0,MAX).map(function(x,i){return{text:x,tone:TONES[i%TONES.length]}});save();render()};
  $('vb-clear').onclick=function(){B().tiles=[];save();render()};
  render();if(document.fonts)Promise.all(['40px "Instrument Serif"','italic 40px "Instrument Serif"','40px Fraunces','40px Newsreader','40px Inter'].map(function(f){return document.fonts.load(f)})).then(prev,prev)}
 init();
