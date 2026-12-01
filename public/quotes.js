@@ -29,8 +29,8 @@ function dailyUI(){var P=window.PHONES||{},sel=$('#dp'),h='';
  Object.keys(P).forEach(function(g){h+='<optgroup label="'+esc(g)+'">'+P[g].map(function(p){return '<option value="'+p[1]+'x'+p[2]+'"'+''+'>'+esc(g==='iPhone'?'iPhone '+p[0]:p[0])+'</option>'}).join('')+'</optgroup>'});
  sel.innerHTML='<option value="1080x2400" selected>CMF Phone 1</option>'+h;
  $('#dc').innerHTML=CATS.map(function(c){return '<option value="'+c[0]+'">'+(c[0]==='all'?'All quotes':c[1])+'</option>'}).join('');
- function up(){var a=[];if($('#dp').value!=='1080x2400')a.push('phone='+$('#dp').value);if($('#ds').value!=='mono')a.push('style='+$('#ds').value);if($('#dc').value!=='all')a.push('cat='+$('#dc').value);var u=location.origin+'/quote-wallpaper.png'+(a.length?'?'+a.join('&'):'');$('#du').textContent=u;$('#di').src=u}
- ['#dp','#ds','#dc'].forEach(function(s){$(s).onchange=up});up();
+ function up(){var a=[];if($('#dp').value!=='1080x2400')a.push('phone='+$('#dp').value);if($('#ds').value!=='mono')a.push('style='+$('#ds').value);if($('#dc').value!=='all')a.push('cat='+$('#dc').value);if($('#dl').value)a.push('left='+$('#dl').value);var u=location.origin+'/quote-wallpaper.png'+(a.length?'?'+a.join('&'):'');$('#du').textContent=u;$('#di').src=u}
+ ['#dp','#ds','#dc','#dl'].forEach(function(s){$(s).onchange=up});up();
  $('#dcp').onclick=function(){var b=this;navigator.clipboard.writeText($('#du').textContent).then(function(){b.textContent='COPIED';setTimeout(function(){b.textContent='COPY'},1400)}).catch(function(){})}}
 function init(){fetch('/quotes-core.json').then(function(r){return r.json()}).then(function(j){core=j;
  
