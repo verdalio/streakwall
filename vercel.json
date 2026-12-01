@@ -138,12 +138,32 @@
  ],
  "rewrites": [
   {
+   "source": "/api/info",
+   "destination": "/api/acct?a=info"
+  },
+  {
+   "source": "/api/log",
+   "destination": "/api/acct?a=log"
+  },
+  {
+   "source": "/api/disconnect",
+   "destination": "/api/acct?a=disconnect"
+  },
+  {
+   "source": "/api/delete",
+   "destination": "/api/acct?a=delete"
+  },
+  {
+   "source": "/api/get",
+   "destination": "/api/acct?a=get"
+  },
+  {
    "source": "/wallpaper.png",
    "destination": "/api/w"
   },
   {
    "source": "/quote-wallpaper.png",
-   "destination": "/api/quote-wallpaper"
+   "destination": "/api/w?mode=quotes"
   },
   {
    "source": "/athlete",
