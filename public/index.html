@@ -146,15 +146,17 @@ footer{max-width:1040px;margin:48px auto 0;padding:24px 24px 56px;color:var(--m)
 <section id="vision"><style>
 #vision{max-width:1040px;margin:56px auto 0;padding:0 24px}#vision h2{margin-top:0}#vision .vbg{display:grid;grid-template-columns:1fr 300px;gap:40px;align-items:start}
 #vision .vbt{display:grid;grid-template-columns:minmax(0,1fr) 78px 44px;gap:8px;margin:6px 0;align-items:center}
-#vision canvas{width:100%;height:auto;display:block;border:1px solid #222;border-radius:14px;aspect-ratio:4/5}
+#vision .vbh[aria-pressed=true]{background:var(--g);color:#0a0a0a;border-color:var(--g)}#vision canvas{width:100%;height:auto;display:block;border:1px solid #222;border-radius:14px;aspect-ratio:4/5}
 @media(max-width:860px){#vision .vbg{grid-template-columns:1fr}#vision .vbp{order:-1;max-width:300px;margin:0 auto}}
 @media(max-width:560px){#vision{padding:0 16px}#vision .vbt{grid-template-columns:minmax(0,1fr) 78px 44px}}
 </style><h2>VISION BOARD</h2>
-<p class="sub">Up to six tiles of what you are aiming for. Download it as a lock screen wallpaper or a 1080x1350 image to share. It is drawn in your browser and saved only on this device.</p>
+<p class="sub">Up to six tiles for the month, quarter, six months or year ahead. A fresh prompt tile and the days left appear every day. Download it as a lock screen wallpaper or a 1080x1350 image to share. It is drawn in your browser and saved only on this device.</p>
 <div class="vbg"><div>
+<label>TIME HORIZON</label><div class="adds" style="margin:0 0 4px"><button class="btn ghost sm vbh" id="vb-h-month" type="button">Month</button><button class="btn ghost sm vbh" id="vb-h-quarter" type="button">Quarter</button><button class="btn ghost sm vbh" id="vb-h-half" type="button">6 months</button><button class="btn ghost sm vbh" id="vb-h-year" type="button">Year</button></div>
 <label for="vb-title">BOARD TITLE</label><input id="vb-title" maxlength="28">
 <label for="vb-theme">PROMPTS</label><div class="row"><select id="vb-theme"></select><button class="btn ghost sm" id="vb-theme-go" type="button" style="min-height:46px">Add a prompt</button></div>
 <div class="adds"><button class="btn ghost sm" id="vb-blank" type="button">+ Write my own</button><button class="btn ghost sm" id="vb-clear" type="button">Clear</button></div>
+<label class="gtog" style="display:flex;gap:10px;align-items:center;margin-top:14px"><input id="vb-daily" type="checkbox" style="width:22px;min-height:0;height:22px;accent-color:var(--g)"> A new prompt tile every day</label><p class="stat" id="vb-today" style="margin:6px 0 0"></p><button class="btn ghost sm" id="vb-keep" type="button" style="margin-top:8px">Keep today's prompt</button>
 <p class="stat" id="vb-count" style="margin-top:10px"></p><div id="vb-tiles"></div><p class="stat" id="vb-msg" role="status" aria-live="polite"></p>
 <label for="vb-lay">LAYOUT</label><select id="vb-lay"></select>
 <label for="vb-phone">WALLPAPER SIZE</label><select id="vb-phone"></select>
