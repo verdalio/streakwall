@@ -50,6 +50,18 @@ function daily(){var b=B();if(!S.daily||b.tiles.length>=MAX)return null;var h=ds
 function all(){var d=daily();return d?B().tiles.concat([d]):B().tiles}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 var $=function(i){return document.getElementById(i)};
+function spanRects(T,W,H,g,lay){
+ if(!T.some(function(t){return t.size}))return rects(T.length,W,H,g,lay);
+ var SP={big:[2,2],wide:[2,1],tall:[1,2],small:[1,1]},grid=[],pos=[];
+ function free(r,c,w,h){for(var y=r;y<r+h;y++)for(var x=c;x<c+w;x++)if(grid[y]&&grid[y][x]!=null)return false;return true}
+ function put(r,c,w,h,i){for(var y=r;y<r+h;y++){grid[y]=grid[y]||[null,null];for(var x=c;x<c+w;x++)grid[y][x]=i}}
+ T.forEach(function(t,i){var s=SP[t.size]||[1,1],w=s[0],h=s[1],r=0,done=false;while(!done){for(var c=0;c+w<=2&&!done;c++)if(free(r,c,w,h)){put(r,c,w,h,i);pos[i]={r:r,c:c,w:w,h:h};done=true}r++}});
+ var rows=grid.length;for(var y=0;y<rows;y++)grid[y]=grid[y]||[null,null];
+ var ch=true,guard=0;while(ch&&guard++<20){ch=false;pos.forEach(function(p,i){
+  if(p.w===1){var c2=p.c===0?1:0,ok=true;for(var y=p.r;y<p.r+p.h;y++)if(grid[y][c2]!=null)ok=false;if(ok){for(var y=p.r;y<p.r+p.h;y++)grid[y][c2]=i;p.c=0;p.w=2;ch=true}}
+  if(p.r+p.h<rows){var ok2=true;for(var x=p.c;x<p.c+p.w;x++)if(grid[p.r+p.h][x]!=null)ok2=false;if(ok2){for(var x=p.c;x<p.c+p.w;x++)grid[p.r+p.h][x]=i;p.h++;ch=true}}})}
+ var rh=(H-g*(rows-1))/rows,cw=(W-g)/2;
+ return pos.map(function(p){return[p.c*(cw+g),p.r*(rh+g),p.w*cw+(p.w-1)*g,p.h*rh+(p.h-1)*g]})}
 function rects(n,W,H,g,lay){
  var r=[],i,c,rw,rh;
  if(n<=0)return r;
@@ -96,9 +108,19 @@ function draw(cv,W,H,mode){
   x.fillStyle='#f1efeb';HF(68*u);x.fillText(title().slice(0,28),m,m+100*u);
   QF(32*u);x.fillStyle='#cfccc5';var ql=qlines(x,q,W-m*2).slice(0,2);ql.forEach(function(l,i){x.fillText(l,m,H-m-50*u-(ql.length-1-i)*44*u)});
   x.fillStyle=PL.mute;x.font='400 '+20*u+'px Inter,sans-serif';x.textAlign='right';x.fillText('streakwall.vercel.app',W-m,H-m*0.55);x.textAlign='left'}
- var T=all(),g=20*u,rs=rects(T.length,W-m*2,H-top-bot,g,S.layout);
+ var T=all(),g=20*u,rs=spanRects(T,W-m*2,H-top-bot,g,S.layout);
  rs.forEach(function(r,i){tile(x,[r[0]+m,r[1]+top,r[2],r[3]],T[i],u)});
  if(!T.length){x.fillStyle=PL.mute;x.font='400 '+30*u+'px Inter,sans-serif';x.textAlign='center';x.fillText('Add a tile to start',W/2,H/2);x.textAlign='left'}}
+var EXTRA={
+ 'Sleep':['Sleep eight hours like it is training','In bed by 10:30','No screens after nine','Wake up at the same time every day','Cool, dark, quiet room','Wind down for twenty minutes'],
+ 'Recovery':['Rehab is training','Train while they rest','Stretch every night','Walk thirty minutes a day','Come back right, not fast','Listen to my body'],
+ 'Mindset':['Top one percent habits, daily','Be so consistent it looks boring','Discipline over motivation','One page, one walk, one step daily','Win the morning','Earn it quietly'],
+ 'Food':['Eat like an athlete','Protein at every meal','Cook most meals at home','Water before coffee','Real food, mostly plants','Plan the week on Sunday'],
+ 'Trips':['2027 Ladakh','Ride a century','Run a destination race','One mountain this year','A trek I have to train for','A weekend on the bike']};
+var PRE=(function(){var o={},k;for(k in EXTRA)o[k]=EXTRA[k];for(k in PACK)o[k]=PACK[k];return o})();
+function presetSel(inp,t,i){var s=el('select',{'aria-label':'Tile '+(i+1)+' preset lines',class:'vbpre'});s.append(el('option',{value:''},'Pick a line\u2026'));
+ Object.keys(PRE).forEach(function(g){var og=el('optgroup',{label:g});PRE[g].forEach(function(l){og.append(el('option',{value:l},l))});s.append(og)});
+ s.onchange=function(){if(!s.value)return;t.text=s.value.slice(0,60);inp.value=t.text;s.value='';save();prev()};return s}
 function el(t,a,h){var e=document.createElement(t);for(var k in a)e.setAttribute(k,a[k]);if(h!=null)e.textContent=h;return e}
 function render(){
  var b=B(),box=$('vb-tiles');box.textContent='';
@@ -111,7 +133,7 @@ function render(){
   tn.onclick=function(){t.tone=ORDER[(ORDER.indexOf(t.tone)+1)%ORDER.length];tn.textContent=t.tone;save();prev()};
   var rm=el('button',{class:'x',type:'button','aria-label':'Remove tile'},'\u00d7');
   rm.onclick=function(){b.tiles.splice(i,1);save();render()};
-  row.append(inp,tn,rm);box.append(row)});
+  var cell=el('div',{class:'vbc'});var sz=el('select',{'aria-label':'Tile '+(i+1)+' shape',class:'vbpre'});[['','Shape: auto'],['small','Small'],['wide','Wide (long)'],['tall','Tall (vertical)'],['big','Big']].forEach(function(o){var op=el('option',{value:o[0]},o[1]);if((t.size||'')===o[0])op.selected=true;sz.append(op)});sz.onchange=function(){t.size=sz.value;save();render()};var rr=el('div',{class:'vbr2'});rr.append(presetSel(inp,t,i),sz);cell.append(inp,rr);row.append(cell,tn,rm);box.append(row)});
  var d=daily();
  $('vb-count').textContent=b.tiles.length+' of '+MAX+' tiles'+(d?' + today\'s prompt':'');
  $('vb-today').textContent=d?'Today: '+d.text:(S.daily?'Your board is full, so today\'s prompt is skipped.':'');
