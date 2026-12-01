@@ -144,6 +144,10 @@ footer{max-width:1040px;margin:48px auto 0;padding:24px 24px 56px;color:var(--m)
 
 <button class="pvj" id="pvj" type="button">SEE PREVIEW</button>
 <section id="vision"><style>
+@font-face{font-family:'Instrument Serif';font-weight:400;font-display:swap;src:url(/fonts/InstrumentSerif.ttf) format('truetype')}
+@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/InstrumentSerif-Italic.ttf) format('truetype')}
+@font-face{font-family:'Fraunces';font-weight:500;font-display:swap;src:url(/fonts/Fraunces.ttf) format('truetype')}
+@font-face{font-family:'Newsreader';font-weight:400;font-display:swap;src:url(/fonts/Newsreader.ttf) format('truetype')}
 #vision{max-width:1040px;margin:56px auto 0;padding:0 24px}#vision h2{margin-top:0}#vision .vbg{display:grid;grid-template-columns:1fr 300px;gap:40px;align-items:start}
 #vision .vbt{display:grid;grid-template-columns:minmax(0,1fr) 78px 44px;gap:8px;margin:6px 0;align-items:center}
 #vision .vbh[aria-pressed=true]{background:var(--g);color:#0a0a0a;border-color:var(--g)}#vision canvas{width:100%;height:auto;display:block;border:1px solid #222;border-radius:14px;aspect-ratio:4/5}
@@ -158,6 +162,7 @@ footer{max-width:1040px;margin:48px auto 0;padding:24px 24px 56px;color:var(--m)
 <div class="adds"><button class="btn ghost sm" id="vb-blank" type="button">+ Write my own</button><button class="btn ghost sm" id="vb-clear" type="button">Clear</button></div>
 <label class="gtog" style="display:flex;gap:10px;align-items:center;margin-top:14px"><input id="vb-daily" type="checkbox" style="width:22px;min-height:0;height:22px;accent-color:var(--g)"> A new prompt tile every day</label><p class="stat" id="vb-today" style="margin:6px 0 0"></p><button class="btn ghost sm" id="vb-keep" type="button" style="margin-top:8px">Keep today's prompt</button>
 <p class="stat" id="vb-count" style="margin-top:10px"></p><div id="vb-tiles"></div><p class="stat" id="vb-msg" role="status" aria-live="polite"></p>
+<label>STYLE</label><div class="adds" style="margin:0 0 4px"><button class="btn ghost sm vbh" id="vb-p-mono" type="button">Mono</button><button class="btn ghost sm vbh" id="vb-p-earth" type="button">Earth</button><button class="btn ghost sm vbh" id="vb-p-mist" type="button">Mist</button></div>
 <label for="vb-lay">LAYOUT</label><select id="vb-lay"></select>
 <label for="vb-phone">WALLPAPER SIZE</label><select id="vb-phone"></select>
 <div class="ibtns"><button class="btn sm" id="vb-wall" type="button">Download wallpaper</button><button class="btn ghost sm" id="vb-png" type="button">Share image (1080x1350)</button></div>

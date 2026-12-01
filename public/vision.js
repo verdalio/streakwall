@@ -10,8 +10,19 @@ var PACK={
  'Learning':['Read twenty pages a day','Finish one course this quarter','Learn to code a little','Take notes, then use them','Study the thing I avoid','One book a month','Teach what I learn','Stay a beginner'],
  'Calm':['Ten quiet minutes each morning','Less scrolling, more living','Breathe before I reply','Protect one slow evening a week','Let the small things go','Be kind to myself today','Do one thing at a time','Enough is enough'],
  'Fitness':['Run the race I signed up for','Hit the gym three times a week','Lift heavier than last month','Stretch every night','Run a faster 5K','Never skip two days in a row','Train for the long game','Show up on the bad days too']};
-var TONES=['green','violet','amber','dark','blue','pink'];var ORDER=['green','violet','amber','blue','pink','red','light','dark'];
-var COL={dark:['#141414','#f1efeb','#2c2c2c'],green:['#b4e08f','#0a0a0a','#7fb35e'],light:['#f1efeb','#0a0a0a','#cfccc5'],red:['#ff5a3c','#0a0a0a','#d93a1c'],amber:['#ffc247','#0a0a0a','#d99a1c'],blue:['#5aa2ff','#0a0a0a','#2f72d6'],violet:['#b896ff','#0a0a0a','#8a61e0'],pink:['#ff8aa8','#0a0a0a','#e0587d']};
+var TONES=['t3','t1','t2','t1','t4','t1'];var ORDER=['t1','t2','t3','t4'];
+// Three minimal directions. Flat fills, one soft accent, 4 tones each, a display face for title and quote, Inter for tiles.
+var PAL={
+ mono:{bg:'#0a0a0a',t1:['#121212','#f1efeb','#262626'],t2:['#1a1a1a','#f1efeb','#2e2e2e'],t3:['#9dc783','#0a0a0a','#9dc783'],t4:['#ebe8e1','#0a0a0a','#ebe8e1'],mute:'#8f8b84',hf:'"Instrument Serif"',hw:400,hs:1.18,qf:'"Instrument Serif"',qs:'italic',tf:'Inter',tw:600},
+ earth:{bg:'#13100e',t1:['#201a16','#e8dfd2','#2f2720'],t2:['#2c241d','#e8dfd2','#3a3027'],t3:['#b8a283','#17120e','#b8a283'],t4:['#8b9a7c','#12160e','#8b9a7c'],mute:'#8f8576',hf:'Fraunces',hw:500,hs:1,qf:'Fraunces',qs:'normal',tf:'Fraunces',tw:500},
+ mist:{bg:'#0b0d10',t1:['#13171c','#dfe6ee','#202730'],t2:['#1b222a','#dfe6ee','#29323d'],t3:['#a9bccf','#0b0d10','#a9bccf'],t4:['#dde3ea','#0b0d10','#dde3ea'],mute:'#7f8a96',hf:'Newsreader',hw:400,hs:1.08,qf:'Newsreader',qs:'normal',tf:'Inter',tw:600}};
+var OLD={green:'t3',violet:'t2',amber:'t4',blue:'t2',pink:'t4',red:'t3',light:'t4',dark:'t1'};
+// Visionary line of the day, same recipe as the card quotes: an opener, a middle line and a closer in a seeded order. Original text.
+var QA=['See it clearly first.','Build the picture before the plan.','Aim past what is comfortable.','Dream in detail.','Start from the ending you want.','Think a year ahead, act today.','Hold the long view.','Imagine it finished.','Draw the line further out.','Make the vision specific.','Look past this week.','Name what you are building.'];
+var QB=['Then walk toward it.','The days will follow.','Let it pull you forward.','Everything else gets simpler.','Return to it daily.','It starts to feel inevitable.','Then earn it, one day at a time.','The picture does the work.','Keep it where you can see it.','Direction beats speed.','Small steps will get you there.','You will recognise it when you arrive.'];
+var QC=['What you picture, you can plan.','A clear future makes the present easier.','Ambition needs a place to live.','The future belongs to the patient builder.','Vision without a first step is a wish.','Big things start as quiet decisions.','Your horizon is yours to move.','Progress is the vision, made small.','The work gets lighter when the why is clear.','Decide who you are becoming.','Every great thing was once only an idea.','Build toward the life you can already see.','A bright horizon makes a steady walker.','Courage is picturing more.','Make room for the version of you that is coming.','Trust the long road.','Clarity is a kind of momentum.','Today is part of the picture.'];
+function quote(){var h=dseed(dayKey()+'q'),r=function(){h=(Math.imul(h,1664525)+1013904223)>>>0;return h/4294967296},p=function(l){return l[Math.floor(r()*l.length)]};
+ var a=p(QA),b=p(QB),c=p(QC),o=['acb','cab','abc'][Math.floor(r()*3)],m={a:a,b:b,c:c};return o.split('').map(function(k){return m[k]}).join(' ')}
 var LAY=['Mosaic','Grid','Stack'];
 var HZ=[['month','Month'],['quarter','Quarter'],['half','6 months'],['year','Year']];
 var MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
@@ -29,12 +40,12 @@ function period(h){var n=now(),y=n.getUTCFullYear(),m=n.getUTCMonth(),a,b,t;
 function load(){try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
  if(!S||typeof S!=='object')S={};
  if(!S.boards){S.boards={};if(S.tiles)S.boards.year={title:S.title||'',tiles:S.tiles};delete S.tiles;delete S.title}
- HZ.forEach(function(h){var b=S.boards[h[0]];if(!b)b=S.boards[h[0]]={title:'',tiles:[]};b.tiles=(b.tiles||[]).slice(0,MAX)});
- if(!S.horizon)S.horizon='year';if(!S.layout)S.layout='Mosaic';if(S.daily===undefined)S.daily=true}
+ HZ.forEach(function(h){var b=S.boards[h[0]];if(!b)b=S.boards[h[0]]={title:'',tiles:[]};b.tiles=(b.tiles||[]).slice(0,MAX);b.tiles.forEach(function(t){if(OLD[t.tone])t.tone=OLD[t.tone]})});
+ if(!S.palette||!PAL[S.palette])S.palette='mono';if(!S.horizon)S.horizon='year';if(!S.layout)S.layout='Mosaic';if(S.daily===undefined)S.daily=true}
 function B(){return S.boards[S.horizon]}
 function title(){return B().title||period(S.horizon).title}
 function dseed(k){var h=0;for(var i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))>>>0;return h}
-function daily(){var b=B();if(!S.daily||b.tiles.length>=MAX)return null;var h=dseed(dayKey()+S.horizon),th=Object.keys(PACK),t=th[h%th.length],l=PACK[t];var lt=b.tiles.length?b.tiles[b.tiles.length-1].tone:'',tn=TONES.filter(function(q){return q!==lt});return{text:l[(h>>>4)%l.length],tone:tn[(h>>>8)%tn.length],daily:1}}
+function daily(){var b=B();if(!S.daily||b.tiles.length>=MAX)return null;var h=dseed(dayKey()+S.horizon),th=Object.keys(PACK),t=th[h%th.length],l=PACK[t];var lt=b.tiles.length?b.tiles[b.tiles.length-1].tone:'',tn=['t1','t2','t4'].filter(function(q){return q!==lt});return{text:l[(h>>>4)%l.length],tone:tn[(h>>>8)%tn.length],daily:1}}
 function all(){var d=daily();return d?B().tiles.concat([d]):B().tiles}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 var $=function(i){return document.getElementById(i)};
@@ -55,37 +66,42 @@ function rects(n,W,H,g,lay){
 function wrap(x,t,w){var ws=t.split(/\s+/),out=[],cur='';ws.forEach(function(a){var q=cur?cur+' '+a:a;if(cur&&x.measureText(q).width>w){out.push(cur);cur=a}else cur=q});if(cur)out.push(cur);return out}
 function ls(x,v){if(x.letterSpacing!==undefined)x.letterSpacing=v+'px'}
 function tile(x,r,t,u){
- var c=COL[t.tone]||COL.dark,rx=r[0],ry=r[1],rw=r[2],rh=r[3],rad=u*14;
- var gr=x.createLinearGradient(rx,ry,rx+rw,ry+rh);gr.addColorStop(0,c[0]);gr.addColorStop(1,c[2]);
- x.fillStyle=t.tone==='dark'||t.tone==='light'?c[0]:gr;x.strokeStyle=c[2];x.lineWidth=Math.max(1,u*2);
+ var p=PAL[S.palette],c=p[t.tone]||p.t1,rx=r[0],ry=r[1],rw=r[2],rh=r[3],rad=u*10;
+ x.fillStyle=c[0];x.strokeStyle=c[2];x.lineWidth=Math.max(1,u*1.5);
  x.beginPath();if(x.roundRect)x.roundRect(rx,ry,rw,rh,rad);else x.rect(rx,ry,rw,rh);x.fill();x.stroke();
- var mn=Math.min(rw,rh),pad=mn*0.12,w=rw-pad*2,h=rh-pad*2,fs=Math.min(rh*0.4,rw*0.2),lines,lh;
+ var mn=Math.min(rw,rh),pad=mn*0.15,w=rw-pad*2,h=rh-pad*2,fs=Math.min(rh*0.34,rw*0.17),lines,lh;
  x.fillStyle=c[1];x.textBaseline='alphabetic';
- for(;fs>8;fs-=2){x.font='700 '+fs+'px Inter,sans-serif';lines=wrap(x,t.text||'',w);lh=fs*1.18;
+ for(;fs>8;fs-=2){x.font=p.tw+' '+fs+'px '+p.tf+',Inter,sans-serif';lines=wrap(x,t.text||'',w);lh=fs*1.18;
   if(lines.length*lh<=h&&lines.every(function(l){return x.measureText(l).width<=w}))break}
  var y=ry+rh-pad-(lines.length-1)*lh-fs*0.2;
  lines.forEach(function(l,i){x.fillText(l,rx+pad,y+i*lh)});
- if(t.daily){x.font='700 '+Math.max(10,15*u)+'px Inter,sans-serif';ls(x,3*u);x.fillStyle=t.tone==='dark'?'#8f8b84':'rgba(10,10,10,.6)';x.fillText('TODAY',rx+pad,ry+pad+12*u);ls(x,0)}}
+ if(t.daily){x.font='700 '+Math.max(10,15*u)+'px Inter,sans-serif';ls(x,3*u);x.fillStyle=c[1];x.globalAlpha=.55;x.fillText('TODAY',rx+pad,ry+pad+12*u);x.globalAlpha=1;ls(x,0)}}
+function qlines(x,q,w){return wrap(x,q,w)}
 function draw(cv,W,H,mode){
- cv.width=W;cv.height=H;var x=cv.getContext('2d'),u=W/1080,P=period(S.horizon);
- var left=P.left+' day'+(P.left===1?'':'s')+' left';
- x.fillStyle='#0a0a0a';x.fillRect(0,0,W,H);
- var m=W*0.06,top,bot;
- if(mode==='wall'){top=H*930/2556;bot=H*386/2556;var k=W/1179;
-  x.fillStyle='#f1efeb';x.font='800 '+Math.round(50*k)+'px Inter,sans-serif';x.fillText(title().toUpperCase().slice(0,28),m,H*860/2556);
-  x.fillStyle='#9dc783';x.fillRect(m,H*884/2556,64*k,8*k);
-  x.fillStyle='#8f8b84';x.font='500 '+Math.round(30*k)+'px Inter,sans-serif';x.textAlign='right';x.fillText(left,W-m,H*860/2556);x.textAlign='left'}
- else{top=m+u*110;bot=m+u*50;
-  x.fillStyle='#8f8b84';x.font='600 '+22*u+'px Inter,sans-serif';ls(x,5*u);x.fillText('VISION BOARD',m,m+22*u);ls(x,0);
-  x.textAlign='right';x.font='500 '+24*u+'px Inter,sans-serif';x.fillText(left,W-m,m+88*u);x.textAlign='left';
-  x.fillStyle='#f1efeb';x.font='800 '+58*u+'px Inter,sans-serif';x.fillText(title().slice(0,28),m,m+88*u)}
- var T=all(),g=14*u,rs=rects(T.length,W-m*2,H-top-bot,g,S.layout);
+ cv.width=W;cv.height=H;var x=cv.getContext('2d'),u=W/1080,P=period(S.horizon),PL=PAL[S.palette],k=W/1179;
+ var left=P.left+' day'+(P.left===1?'':'s')+' left',q=quote();
+ x.fillStyle=PL.bg;x.fillRect(0,0,W,H);
+ var m=W*0.08,top,bot,hy,hs=PL.hs;
+ var HF=function(sz){x.font=PL.hw+' '+Math.round(sz*hs)+'px '+PL.hf+',Inter,sans-serif'};
+ var QF=function(sz){x.font=PL.qs+' '+(PL.qf==='Fraunces'?500:400)+' '+Math.round(sz)+'px '+PL.qf+',Inter,sans-serif'};
+ if(mode==='wall'){top=H*930/2556;bot=H*386/2556;
+  x.fillStyle='#f1efeb';HF(60*k);x.fillText(title().slice(0,28),m,H*858/2556);
+  x.fillStyle=PL.t3[0];x.fillRect(m,H*884/2556,64*k,6*k);
+  x.fillStyle=PL.mute;x.font='500 '+Math.round(28*k)+'px Inter,sans-serif';x.textAlign='right';x.fillText(left,W-m,H*858/2556);x.textAlign='left';
+  QF(40*k);x.fillStyle='#cfccc5';var ql=qlines(x,q,W-m*2);ql.slice(0,3).forEach(function(l,i){x.fillText(l,m,H*2170/2556+86*k+i*52*k)})}
+ else{top=m+u*130;bot=m+u*190;
+  x.fillStyle=PL.mute;x.font='600 '+22*u+'px Inter,sans-serif';ls(x,5*u);x.fillText('VISION BOARD',m,m+22*u);ls(x,0);
+  x.textAlign='right';x.font='500 '+24*u+'px Inter,sans-serif';x.fillText(left,W-m,m+22*u);x.textAlign='left';
+  x.fillStyle='#f1efeb';HF(68*u);x.fillText(title().slice(0,28),m,m+100*u);
+  QF(32*u);x.fillStyle='#cfccc5';var ql=qlines(x,q,W-m*2).slice(0,2);ql.forEach(function(l,i){x.fillText(l,m,H-m-50*u-(ql.length-1-i)*44*u)});
+  x.fillStyle=PL.mute;x.font='400 '+20*u+'px Inter,sans-serif';x.textAlign='right';x.fillText('streakwall.vercel.app',W-m,H-m*0.55);x.textAlign='left'}
+ var T=all(),g=20*u,rs=rects(T.length,W-m*2,H-top-bot,g,S.layout);
  rs.forEach(function(r,i){tile(x,[r[0]+m,r[1]+top,r[2],r[3]],T[i],u)});
- if(mode!=='wall'){x.fillStyle='#8f8b84';x.font='400 '+22*u+'px Inter,sans-serif';x.textAlign='right';x.fillText('streakwall.vercel.app',W-m,H-m*0.7);x.textAlign='left'}
- if(!T.length){x.fillStyle='#8f8b84';x.font='400 '+30*u+'px Inter,sans-serif';x.textAlign='center';x.fillText('Add a tile to start',W/2,H/2);x.textAlign='left'}}
+ if(!T.length){x.fillStyle=PL.mute;x.font='400 '+30*u+'px Inter,sans-serif';x.textAlign='center';x.fillText('Add a tile to start',W/2,H/2);x.textAlign='left'}}
 function el(t,a,h){var e=document.createElement(t);for(var k in a)e.setAttribute(k,a[k]);if(h!=null)e.textContent=h;return e}
 function render(){
  var b=B(),box=$('vb-tiles');box.textContent='';
+ Object.keys(PAL).forEach(function(k){$('vb-p-'+k).setAttribute('aria-pressed',k===S.palette)});
  HZ.forEach(function(h){$('vb-h-'+h[0]).setAttribute('aria-pressed',h[0]===S.horizon)});
  b.tiles.forEach(function(t,i){var row=el('div',{class:'vbt'});
   var inp=el('input',{maxlength:'60','aria-label':'Tile '+(i+1)+' text'});inp.value=t.text;
@@ -117,6 +133,7 @@ function init(){
  LAY.forEach(function(k){$('vb-lay').append(el('option',{value:k},k))});
  var ph=$('vb-phone');ph.append(el('option',{value:'1179x2556'},'iPhone 16 (1179x2556)'));
  if(window.PHONES)Object.keys(PHONES).forEach(function(b){var g=el('optgroup',{label:b});PHONES[b].forEach(function(p){g.append(el('option',{value:p[1]+'x'+p[2]},b==='iPhone'?'iPhone '+p[0]:p[0]))});ph.append(g)});
+ Object.keys(PAL).forEach(function(k){$('vb-p-'+k).onclick=function(){S.palette=k;save();render()}});
  HZ.forEach(function(h){$('vb-h-'+h[0]).onclick=function(){S.horizon=h[0];save();render()}});
  $('vb-daily').onchange=function(){S.daily=this.checked;save();render()};
  $('vb-keep').onclick=function(){var d=daily();if(d){B().tiles.push({text:d.text,tone:d.tone});save();render()}};
@@ -126,6 +143,6 @@ function init(){
  $('vb-png').onclick=function(){out(1080,1350,'share','vision-board-'+S.horizon+'.png')};
  $('vb-wall').onclick=function(){var s=phoneSize();out(s[0],s[1],'wall','vision-wallpaper-'+S.horizon+'.png')};
  $('vb-clear').onclick=function(){B().tiles=[];save();render()};
- render();if(document.fonts)document.fonts.ready.then(prev)}
+ render();if(document.fonts)Promise.all(['40px "Instrument Serif"','italic 40px "Instrument Serif"','40px Fraunces','40px Newsreader','40px Inter'].map(function(f){return document.fonts.load(f)})).then(prev,prev)}
 init();
 })();
