@@ -1,6 +1,6 @@
 (function(){
 var CATS=[['all','All'],['naval','Naval'],['goggins','Goggins'],['osho','Osho'],['tweets','Tweets'],['thinkers','Thinkers'],['mavericks','Mavericks']];
-var STY={mono:{n:'Mono',a:'#0b0b0c',b:'#0b0b0c',fg:'#f2f0ea',mu:'#8a8a8e'},earth:{n:'Earth',a:'#2a2118',b:'#17110c',fg:'#efe3d0',mu:'#a8947a'},mist:{n:'Mist',a:'#e9ebee',b:'#d7dbe1',fg:'#16181c',mu:'#6a7079'}};
+var STY={mono:{n:'Mono',a:'#0b0b0c',b:'#0b0b0c',fg:'#f2f0ea',mu:'#8a8a8e'},earth:{n:'Earth',a:'#2a2118',b:'#17110c',fg:'#efe3d0',mu:'#a8947a'},mist:{n:'Mist',a:'#e9ebee',b:'#d7dbe1',fg:'#16181c',mu:'#6a7079'},blue:{n:'Night blue',a:'#0b1426',b:'#060a14',fg:'#e6eeff',mu:'#6f86b0'}};
 var SZ={iphone:{n:'iPhone',w:1179,h:2556,wall:1},android:{n:'Android',w:1080,h:2400,wall:1},square:{n:'Square',w:1080,h:1080},story:{n:'Story',w:1080,h:1920}};
 var $=function(s){return document.querySelector(s)};
 var core=[],bulk=null,mode='v',cat='all',term='',shown=40,cur=null,sty='mono',siz='iphone',PAGE=40;

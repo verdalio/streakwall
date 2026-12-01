@@ -3,7 +3,7 @@
 const {Resvg}=require('@resvg/resvg-js');const path=require('path');
 const {limit}=require('../lib/rate');const {q,phoneSize}=require('../lib/util');const {pick,CATS}=require('../lib/qpick');
 const F=['InstrumentSerif.ttf','Inter-Regular.ttf','Inter-Bold.ttf'].map(f=>path.join(__dirname,'..','fonts',f));
-const ST={mono:{a:'#0b0b0c',b:'#0b0b0c',fg:'#f2f0ea',mu:'#8a8a8e'},earth:{a:'#2a2118',b:'#17110c',fg:'#efe3d0',mu:'#a8947a'},mist:{a:'#e9ebee',b:'#d7dbe1',fg:'#16181c',mu:'#6a7079'}};
+const ST={mono:{a:'#0b0b0c',b:'#0b0b0c',fg:'#f2f0ea',mu:'#8a8a8e'},earth:{a:'#2a2118',b:'#17110c',fg:'#efe3d0',mu:'#a8947a'},mist:{a:'#e9ebee',b:'#d7dbe1',fg:'#16181c',mu:'#6a7079'},blue:{a:'#0b1426',b:'#060a14',fg:'#e6eeff',mu:'#6f86b0'}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const wrap=(t,max,fs)=>{const cw=fs*0.43,per=Math.max(6,Math.floor(max/cw)),L=[];let c='';for(const w of t.split(' ')){if(c&&(c+' '+w).length>per){L.push(c);c=w}else c=c?c+' '+w:w}if(c)L.push(c);return L};
 const MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
