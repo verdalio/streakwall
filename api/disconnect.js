@@ -1,7 +1,7 @@
 // POST {id, edit, p:'strava'|'whoop'|'oura', keys?:bool} -> turns the integration off and forgets its tokens (and keys if keys:true)
 const {limit}=require('../lib/rate');const store=require('../lib/store');const {enc,dec,sha,same}=require('../lib/crypto');const {body,json,INTEG}=require('../lib/util');
 // cache keys per provider (WHOOP numbers live under w2:, w: is the older key)
-const CK={strava:['s:'],whoop:['w2:','w:'],oura:['o:'],coros:['c:'],garmin:['g:','gt:']};
+const CK={strava:['s:'],whoop:['w2:','w:','wt:'],oura:['o:'],coros:['c:'],garmin:['g:','gt:']};
 module.exports=async(req,res)=>{
   if(limit(req,res,'disconnect',30,600000))return;
   if(req.method!=='POST')return json(res,405,{error:'POST only'});
