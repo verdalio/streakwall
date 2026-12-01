@@ -66,23 +66,30 @@ footer{max-width:1040px;margin:48px auto 0;padding:24px 24px 56px;color:var(--m)
 @media(max-width:860px){.ph{position:static}.ph img{max-height:none;width:100%}}
 @media(max-width:560px){.ph{max-width:230px!important}.hp{max-width:250px}.how{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:22px;font-size:12px;line-height:1.35}.how li{display:block}.how b{display:block;margin:0 0 2px}}
 
+
+/* declutter */
+.how1{color:var(--m);font-size:13px;margin:26px 0 0;max-width:440px}.how1 a{color:var(--m)}.how1 a:hover{color:#f1efeb}
+details.tp,details.more{border:0;border-bottom:1px solid var(--l);padding:0;margin:0 0 6px}details.tp summary,details.more summary{color:var(--m);font-size:13px;letter-spacing:.06em;padding:10px 0;list-style:none;cursor:pointer}details.tp summary::-webkit-details-marker,details.more summary::-webkit-details-marker{display:none}details.tp summary:after,details.more summary:after{content:"+";float:right;color:var(--g)}details.tp[open] summary:after,details.more[open] summary:after{content:"–"}details.tp>:not(summary),details.more>:not(summary){margin-bottom:12px}
+h2{margin:30px 0 10px}#build{margin-top:28px;padding-top:28px}.priv{margin-top:28px}footer{margin-top:32px}#faq{margin-top:40px}
+.note{font-size:12.5px}
+@media(max-width:560px){.hero h1{margin-top:4px}.how1{margin-top:18px}}
 </style></head><body>
 <header><span>STREAKWALL</span><nav><a href="/guide.html">Guide</a><a href="/athletes">Athletes</a><a href="/vision">Vision board</a><a href="/quotes">Quotes</a><a href="#faq">FAQ</a></nav></header>
 <section class="hero"><div class="ht">
 <p class="kick">FREE · NO ACCOUNT · NO ADS</p>
 <h1>Streakwall<i>Your goal, on your lock screen. Every day.</i></h1>
 <p class="lead">A wallpaper that updates itself each morning: a countdown, a streak grid, and only the stats you choose. Works on iPhone and Android.</p>
-<div class="cta"><a class="btn big" href="#build" id="make">MAKE MINE</a><a class="alt" href="/guide.html">Read the guide</a><a class="alt" href="/athletes">Advanced athlete setup</a></div>
-<ul class="how"><li><b>1</b> Pick a goal and cards</li><li><b>2</b> Get one private link</li><li><b>3</b> Add it to your phone</li></ul>
+<div class="cta"><a class="btn big" href="#build" id="make">MAKE MINE</a><a class="alt" href="/guide.html">How it works</a></div>
+<p class="how1">Pick a goal, get one private link, add it to your phone. <a href="/athletes">Athlete setup</a></p>
 </div><figure class="hp"><picture><source type="image/webp" srcset="/sample-480.webp 480w, /sample-720.webp 720w" sizes="(max-width:560px) 250px, (max-width:860px) 230px, 300px"><img src="/sample.png" width="720" height="1561" alt="Sample Streakwall lock screen with a half marathon countdown, day grid and stat cards" fetchpriority="high"></picture><figcaption>Sample. Yours uses your own goal.</figcaption></figure></section>
 <main id="build"><div>
-<h2>TEMPLATES (OPTIONAL)</h2>
-<div id="tpls" style="display:flex;gap:8px;flex-wrap:wrap"></div><select id="moregoals" aria-label="More goals" style="margin-top:8px"></select><p class="note" id="tdesc">One tap fills in the goal and cards. Everything stays editable.</p>
+<details class="tp"><summary>Start from a template</summary>
+<div id="tpls" style="display:flex;gap:8px;flex-wrap:wrap"></div><select id="moregoals" aria-label="More goals" style="margin-top:8px"></select><p class="note" id="tdesc">One tap fills in the goal and cards. Everything stays editable.</p></details>
 <h2>01 &nbsp; GOAL</h2>
 <label>NAME</label><input id="gname" maxlength="24" value="Half Marathon">
-<label>CHALLENGE LENGTH IN DAYS (OPTIONAL, REPLACES GOAL DATE)</label><input id="gdays" type="number" min="0" max="365" placeholder="e.g. 75" value="">
-<p class="note" id="snote" style="margin:6px 0 0"></p>
 <div class="row"><div><label>GOAL DATE</label><input id="gdate" type="date" value="2027-02-14"></div><div><label>START DATE (OPTIONAL)</label><input id="gstart" type="date" value="2026-10-17"></div></div>
+<details class="more"><summary>Challenge length instead of a date</summary><label>CHALLENGE LENGTH IN DAYS (REPLACES GOAL DATE)</label><input id="gdays" type="number" min="0" max="365" placeholder="e.g. 75" value=""></details>
+<p class="note" id="snote" style="margin:6px 0 0"></p>
 <label>YOUR PHONE</label>
 <div class="row"><select id="brand" aria-label="Brand"></select><select id="model" aria-label="Model"></select></div>
 <div class="row" id="custom" style="display:none;margin-top:8px"><input id="cw" aria-label="Screen width in pixels" type="number" inputmode="numeric" min="300" max="4000" placeholder="Width px, e.g. 1080"><input id="ch" aria-label="Screen height in pixels" type="number" inputmode="numeric" min="600" max="6000" placeholder="Height px, e.g. 2400"></div>
@@ -277,4 +284,5 @@ linkLabels(document);$('pv').onerror=()=>{$('pverr').textContent='Preview could 
 // phones: the preview sits below the form, so offer a jump to it while editing
 if('IntersectionObserver' in window){let inB=false,inP=false;const j=$('pvj'),u=()=>j.classList.toggle('on',inB&&!inP);new IntersectionObserver(e=>{inB=e[0].isIntersecting;u()}).observe($('build'));new IntersectionObserver(e=>{inP=e[0].isIntersecting;u()}).observe(document.querySelector('.ph'));j.onclick=()=>document.querySelector('.ph').scrollIntoView({behavior:'smooth',block:'center'})}
 restorePhone('1179x2556','iPhone 16');initSteps();load().then(()=>{const p=new URLSearchParams(location.search).get('preset');if(p&&!state.id&&TEMPLATES.some(x=>x.id==='a-'+p)){applyTpl('a-'+p);advOpts(p);openStep(0,true);document.getElementById('build').scrollIntoView()}});$('make').onclick=e=>{e.preventDefault();openStep(0,true);document.getElementById('build').scrollIntoView();setTimeout(()=>$('gname').focus({preventScroll:true}),400)};
+;document.addEventListener('click',function(e){if(e.target.closest('[data-tpl],#moregoals')||true){setTimeout(function(){var g=document.getElementById('gdays'),d=g&&g.closest('details');if(d&&g.value&&+g.value>0)d.open=true},50)}});
 </script></body></html>
