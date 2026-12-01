@@ -1,5 +1,5 @@
 // POST {id?, edit?, cfg, creds?:{strava:{cid,secret},whoop:{cid,secret}}}  -> {id, edit}
-const {limit}=require('../lib/rate');const store=require('../lib/store');const {enc,dec,rid,sha,same}=require('../lib/crypto');const {body,json,cleanCfg,clip}=require('../lib/util');const {integOf}=require('../lib/data');
+const {limit}=require('../lib/rate');const store=require('../lib/store');const {enc,dec,rid,sha,same}=require('../lib/crypto');const {body,json,cleanCfg,clip}=require('../lib/util');const {integOf}=require('../lib/data');const R=require('../lib/recovery');
 module.exports=async(req,res)=>{
   if(limit(req,res,'save',60,600000))return;
   if(req.method!=='POST')return json(res,405,{error:'POST only'});
@@ -13,6 +13,7 @@ module.exports=async(req,res)=>{
   for(const p of ['strava','whoop','oura']){const c=b.creds&&b.creds[p];if(c&&c.cid&&c.secret){sec[p]={cid:clip(c.cid,64).trim(),secret:clip(c.secret,128).trim(),rt:''};}}
   {const c=b.creds&&b.creds.garmin;if(c&&typeof c.key==='string'&&c.key.trim()){const k=clip(c.key,400).trim();if(/^[A-Za-z0-9._~+\/=-]{16,400}$/.test(k))sec.garmin={k};else return json(res,400,{error:'That does not look like a Garmin key. Paste it exactly as Garmin showed it.'});}}
   rec.sec=enc(sec);
+  let recovery='';if(!rec.rch){recovery=R.make();rec.rch=sha(R.norm(recovery));await store.set('rc:'+rec.rch,{id:rec.id});}
   await store.set('u:'+rec.id,rec);
-  json(res,200,{id:rec.id,edit,integ:integOf(rec,sec),connected:{strava:!!(sec.strava&&sec.strava.rt),whoop:!!(sec.whoop&&sec.whoop.rt),oura:!!(sec.oura&&sec.oura.rt),coros:!!(sec.coros&&sec.coros.rt),garmin:!!(sec.garmin&&sec.garmin.k)},hasKeys:{strava:!!sec.strava,whoop:!!sec.whoop,oura:!!sec.oura,coros:false,garmin:!!(sec.garmin&&sec.garmin.k)}});
+  json(res,200,{id:rec.id,edit,recovery:recovery||undefined,integ:integOf(rec,sec),connected:{strava:!!(sec.strava&&sec.strava.rt),whoop:!!(sec.whoop&&sec.whoop.rt),oura:!!(sec.oura&&sec.oura.rt),coros:!!(sec.coros&&sec.coros.rt),garmin:!!(sec.garmin&&sec.garmin.k)},hasKeys:{strava:!!sec.strava,whoop:!!sec.whoop,oura:!!sec.oura,coros:false,garmin:!!(sec.garmin&&sec.garmin.k)}});
 };
