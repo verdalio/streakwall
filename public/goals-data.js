@@ -9,9 +9,9 @@ const G=[];
 const g=(id,group,name,look,accent,days,desc,cards,weeks)=>G.push({id,group,name,look,accent,days:days||0,weeks:weeks||0,desc,cards});
 // Gym and strength
 g('plank30','Gym','30 Day Plank','grid','green',30,'30 days on the grid. Add a little time each day.',[R('Daily',['Plank, add 5 s','Stretch 5 min']),Q('lift')]);
-g('push100','Gym','100 Push-ups','count','red',60,'Work up to 100 in a row. Count down in red, tick off each session.',[R('Sessions',['3 sets today','Log the max set']),Q('lift')]);
+g('push100','Gym','100 Push-ups','count','red',60,'Work up to 100 in a row. Count down in red, with a to do list for your sessions.',[R('Sessions',['3 sets today','Log the max set']),Q('lift')]);
 g('pullup','Gym','First Pull-up','board','green',56,'Eight weeks of negatives, rows and hangs.',[R('Daily',['Dead hang','Negatives','Rows']),Q('lift')]);
-g('bench100','Gym','Bench 100 kg','grid','blue',112,'A dated lift goal with milestone weights to tick off.',[L('Milestones',['Bench 60 kg','Bench 70 kg','Bench 80 kg','Bench 90 kg','Bench 100 kg']),Q('lift')]);
+g('bench100','Gym','Bench 100 kg','grid','blue',112,'A dated lift goal with a to do list of milestone weights.',[L('Milestones',['Bench 60 kg','Bench 70 kg','Bench 80 kg','Bench 90 kg','Bench 100 kg']),Q('lift')]);
 g('squat120','Gym','Squat 120 kg','stride','red',112,'Milestone weights and one rule: warm up properly.',[L('Milestones',['Squat 80 kg','Squat 90 kg','Squat 100 kg','Squat 110 kg','Squat 120 kg']),Q('lift')]);
 g('dead150','Gym','Deadlift 150 kg','board','red',140,'Pull heavy, stay safe, log every top set.',[L('Milestones',['Deadlift 100 kg','Deadlift 120 kg','Deadlift 140 kg','Deadlift 150 kg']),Q('lift')]);
 g('shred12','Gym','12 Week Shred','count','amber',84,'Twelve weeks, daily rules, one clean grid.',[R('Daily rules',['Train','10k steps','Protein goal','8 h sleep']),Q('lift')]);
@@ -22,7 +22,7 @@ g('mobility','Gym','Mobility Month','ring','violet',30,'Ten minutes of stretchin
 g('c25k','Endurance','Couch to 5K','grid','green',63,'Nine weeks, three runs a week.',[R('This week',['Run 1','Run 2','Run 3']),Q('run')]);
 g('sub50','Endurance','Sub-50 10K','stride','red',84,'A dated race goal with a simple weekly checklist.',[R('Weekly',['Easy run','Intervals','Long run']),Q('run')]);
 g('sub2','Endurance','Sub-2 Half','count','red',112,'Sixteen weeks to a sub-2 half marathon.',[R('Weekly',['Easy run','Tempo','Long run','Strength']),Q('run')]);
-g('marathon','Endurance','Marathon Finish','grid','green',0,'Race day countdown with a tick-off plan. Set your date.',[R('Weekly',['Easy run','Workout','Long run','Rest']),Q('run')],24);
+g('marathon','Endurance','Marathon Finish','grid','green',0,'Race day countdown with a to do list plan. Set your date.',[R('Weekly',['Easy run','Workout','Long run','Rest']),Q('run')],24);
 g('ultra','Endurance','Ultra Training','board','amber',0,'Back-to-back long days. Set your race date.',[R('Weekly',['Long run','Back-to-back','Hike','Strength']),Q('ride')],30);
 g('century','Endurance','First Century Ride','stride','blue',84,'One hundred kilometres on the bike.',[R('Weekly',['Easy spin','Hills','Long ride']),Q('ride')]);
 g('swim','Endurance','Swim 1 km','ring','blue',56,'From laps to a full kilometre.',[R('Weekly',['Drill set','Easy swim','Long swim']),Q('ride')]);
@@ -41,7 +41,7 @@ g('meditate','Habits','Meditate Daily','ring','violet',40,'Ten minutes every day
 g('wake5','Habits','Wake at 5','stride','amber',30,'Same wake time for thirty days.',[R('Daily',['Up at 5','No phone first hour']),Q('habit')]);
 g('journal','Habits','Journal Daily','grid','amber',100,'A hundred days of three lines a day.',[R('Daily',['Write 3 lines']),Q('create')]);
 g('phone','Habits','Phone Detox','board','red',30,'Thirty days with the phone out of the bedroom.',[R('Daily',['Phone out of bedroom','Screen time under 2 h']),Q('habit')]);
-g('read20','Habits','Read 20 Books','count','green',365,'A year, twenty books. Tick each one off.',[L('This year',['Book 1','Book 2','Book 3','Book 4','Book 5']),Q('study')]);
+g('read20','Habits','Read 20 Books','count','green',365,'A year, twenty books. A to do list for each one.',[L('This year',['Book 1','Book 2','Book 3','Book 4','Book 5']),Q('study')]);
 // Study
 g('exam','Study','Exam Countdown','count','red',0,'Count down to the exam day. Set the date.',[R('Daily',['Study block 1','Study block 2','Revise yesterday']),Q('study')],12);
 g('boards','Study','Board Exams','grid','blue',0,'Countdown with a daily study checklist. Set the date.',[R('Daily',['Syllabus','Practice paper','Revision']),Q('study')],16);
