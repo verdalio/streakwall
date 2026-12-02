@@ -12,8 +12,9 @@ module.exports=async(req,res)=>{
   const sec=rec.sec?dec(rec.sec):{};
   for(const p of ['strava','whoop','oura']){const c=b.creds&&b.creds[p];if(c&&c.cid&&c.secret){sec[p]={cid:clip(c.cid,64).trim(),secret:clip(c.secret,128).trim(),rt:''};}}
   {const c=b.creds&&b.creds.garmin;if(c&&typeof c.key==='string'&&c.key.trim()){const k=clip(c.key,400).trim();if(/^[A-Za-z0-9._~+\/=-]{16,400}$/.test(k))sec.garmin={k};else return json(res,400,{error:'That does not look like a Garmin key. Paste it exactly as Garmin showed it.'});}}
+  {const c=b.creds&&b.creds.intervals;if(c&&(c.id||c.key)){const I=require('../lib/intervals'),id=clip(c.id,16).trim(),k=clip(c.key,80).trim();if(!I.okId(id)||!I.okKey(k))return json(res,400,{error:'Check the athlete id (like i12345) and the API key, copy both from intervals.icu Settings, Developer Settings.'});sec.intervals={a:id,k};}}
   rec.sec=enc(sec);
   let recovery='';if(!rec.rch){recovery=R.make();rec.rch=sha(R.norm(recovery));await store.set('rc:'+rec.rch,{id:rec.id});}
   await store.set('u:'+rec.id,rec);
-  json(res,200,{id:rec.id,edit,recovery:recovery||undefined,integ:integOf(rec,sec),connected:{strava:!!(sec.strava&&sec.strava.rt),whoop:!!(sec.whoop&&sec.whoop.rt),oura:!!(sec.oura&&sec.oura.rt),coros:!!(sec.coros&&sec.coros.rt),garmin:!!(sec.garmin&&sec.garmin.k)},hasKeys:{strava:!!sec.strava,whoop:!!sec.whoop,oura:!!sec.oura,coros:false,garmin:!!(sec.garmin&&sec.garmin.k)}});
+  json(res,200,{id:rec.id,edit,recovery:recovery||undefined,integ:integOf(rec,sec),connected:{strava:!!(sec.strava&&sec.strava.rt),whoop:!!(sec.whoop&&sec.whoop.rt),oura:!!(sec.oura&&sec.oura.rt),coros:!!(sec.coros&&sec.coros.rt),garmin:!!(sec.garmin&&sec.garmin.k),intervals:!!(sec.intervals&&sec.intervals.k)},hasKeys:{strava:!!sec.strava,whoop:!!sec.whoop,oura:!!sec.oura,coros:false,garmin:!!(sec.garmin&&sec.garmin.k),intervals:!!(sec.intervals&&sec.intervals.k)}});
 };

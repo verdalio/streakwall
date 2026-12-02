@@ -13,7 +13,7 @@ module.exports=async(req,res)=>{const p=q(req);
     let ch=false;for(const c of cfg.cards)if(c.t==='plan'&&!c.base&&d.avg4>0){c.base=Math.round(d.avg4*2)/2;ch=true;}if(ch){const fresh=await store.get('u:'+rec.id);if(fresh){fresh.cfg=cfg;await store.set('u:'+rec.id,fresh);}}}
   if(sample&&!p.get('cfg')){}
   // opt-in: cards that need an integration the user has not turned on are not drawn and load nothing
-  cfg.cards=cfg.cards.filter(c=>!NEEDS[c.t]||(cfg.integ&&(cfg.integ[NEEDS[c.t]]||(NEEDS[c.t]==='strava'&&cfg.integ.manual))));
+  cfg.cards=cfg.cards.filter(c=>!NEEDS[c.t]||(cfg.integ&&(cfg.integ[NEEDS[c.t]]||(NEEDS[c.t]==='strava'&&(cfg.integ.manual||cfg.integ.intervals)))));
   d.env=await envf(cfg.cards).catch(()=>({}));if(!d.oura&&p.get('cfg'))d.oura={score:81,secs:27720};
   res.setHeader('content-type','image/png');res.setHeader('cache-control',(!p.get('cfg')&&!p.get('sample'))?'no-store':'public, s-maxage=900');res.setHeader('x-robots-tag','noindex');
   const buf=png(cfg,d,undefined,p.get('guide')==='1'&&!!p.get('cfg'));
